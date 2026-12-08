@@ -11,6 +11,15 @@ Scheme 2, protein-clustered: MMseqs2 easy-cluster at 30% sequence identity.
     Proteins too similar to each other land in one cluster, so a near-duplicate
     of a training enzyme cannot sit in the test set.
 
+Scheme 4, transformation-clustered: Butina clustering of the reaction's
+    difference fingerprint (which substructures the reaction creates and
+    destroys), by Tanimoto similarity. This is the analogue of scheme 2 for
+    chemistry: scheme 2 groups by sequence similarity and the protein arm reads
+    sequence, this groups by transformation similarity and the reaction arm
+    reads the transformation. Scheme 3 only controls the substrate's ring
+    system, so it does not stop a near-identical transformation on a different
+    scaffold from straddling the split; this does.
+
 Scheme 3, scaffold-clustered: Bemis-Murcko scaffold of the primary substrate.
     'Primary substrate' = the largest component by heavy-atom count after
     cofactor stripping, so NADH/CoA/ATP are not mistaken for the substrate.
@@ -27,13 +36,15 @@ import sys
 import tempfile
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 from rdkit import Chem, RDLogger
+from rdkit.Chem import rdFingerprintGenerator
 from rdkit.Chem.Scaffolds import MurckoScaffold
 
-# Reuse the cofactor table from features.py rather than restating it, so the
-# definition of 'cofactor' cannot drift between the two scripts.
-from features import CofactorStripper
+# Reuse the cofactor table and fingerprint code from features.py rather than
+# restating them, so the definitions cannot drift between the two scripts.
+from features import CofactorStripper, side_fingerprint
 
 RDLogger.DisableLog("rdApp.*")
 
@@ -135,6 +146,63 @@ def scaffold_group(substrate_smiles: str) -> tuple[str, bool]:
 
 
 # --------------------------------------------------------------------------
+# Scheme 4: transformation clusters
+# --------------------------------------------------------------------------
+
+def difference_fingerprints(
+    df: pd.DataFrame, stripper: CofactorStripper, bits: int, radius: int
+) -> np.ndarray:
+    """Binary fingerprint of what each reaction changes, cofactors removed.
+
+    The difference fingerprint is product_fp - substrate_fp; a nonzero entry
+    means that substructure was created or destroyed. Cofactors are stripped so
+    reactions are not judged similar merely for both using NADH.
+    """
+    gen = rdFingerprintGenerator.GetMorganGenerator(radius=radius, fpSize=bits)
+    rows = []
+    for sub, prod in zip(df["substrate_smiles"], df["product_smiles"]):
+        s = side_fingerprint(stripper.strip(sub), gen, bits)
+        p = side_fingerprint(stripper.strip(prod), gen, bits)
+        rows.append((p - s) != 0)
+    return np.asarray(rows, dtype=np.float32)
+
+
+def tanimoto_matrix(fp: np.ndarray) -> np.ndarray:
+    """All-pairs Tanimoto: shared bits / bits in either."""
+    intersection = fp @ fp.T
+    size = fp.sum(axis=1)
+    union = size[:, None] + size[None, :] - intersection
+    return np.divide(
+        intersection, union, out=np.zeros_like(intersection), where=union > 0
+    )
+
+
+def butina_clusters(sim: np.ndarray, threshold: float) -> np.ndarray:
+    """Butina (leader) clustering: repeatedly take the point with the most
+    unclustered neighbours as a centroid and absorb them.
+
+    Chosen over single-linkage because linkage chains transitively: A near B
+    and B near C would merge A with C however dissimilar they are, which is how
+    component-identity grouping collapsed into one group holding 88% of rows.
+    """
+    neighbours = sim >= threshold
+    # A point is always its own neighbour, so every point gets a cluster even
+    # when it resembles nothing else. Without this, rows whose fingerprint is
+    # all zeros (Tanimoto undefined, similarity 0 to everything including
+    # themselves) fall through the loop unassigned.
+    np.fill_diagonal(neighbours, True)
+    labels = np.full(len(sim), -1)
+    cluster_id = 0
+    for i in np.argsort(-neighbours.sum(axis=1)):
+        if labels[i] != -1:
+            continue
+        members = np.flatnonzero(neighbours[i] & (labels == -1))
+        labels[members] = cluster_id
+        cluster_id += 1
+    return labels
+
+
+# --------------------------------------------------------------------------
 
 def describe(df: pd.DataFrame, column: str) -> None:
     """Group-size distribution: what matters is whether one group dominates."""
@@ -167,6 +235,11 @@ def main() -> None:
                    help="MMseqs2 -s; high is needed at low identity")
     p.add_argument("--strip-tier", type=int, default=3, choices=[0, 1, 2, 3],
                    help="cofactor tiers stripped before picking the substrate")
+    p.add_argument("--tanimoto", type=float, nargs="+", default=[0.4, 0.6],
+                   help="thresholds for transformation clustering (scheme 4)")
+    p.add_argument("--bits", type=int, default=1024,
+                   help="fingerprint size for transformation clustering")
+    p.add_argument("--radius", type=int, default=2)
     p.add_argument("--skip-protein", action="store_true",
                    help="emit scaffold groups only (no MMseqs2)")
     p.add_argument("--protein-clusters", type=Path,
@@ -188,6 +261,30 @@ def main() -> None:
     print(f"  {n_fallback} rows ({n_fallback / len(df):.1%}) had no Murcko "
           f"scaffold (acyclic); grouped by their own canonical SMILES")
     describe(df, "scaffold_group")
+
+    # --- scheme 4 ---
+    print(f"\ntransformation clustering on difference fingerprints "
+          f"({a.bits} bits, radius {a.radius}, cofactors stripped)")
+    fp = difference_fingerprints(df, stripper, a.bits, a.radius)
+    print(f"  bits changed per reaction: median "
+          f"{int(np.median(fp.sum(axis=1)))}")
+    # Reactions whose difference fingerprint is all zeros show no change that
+    # the fingerprint can see, so arm B's features for them are identical.
+    # Group them together explicitly: they must not straddle a split, and
+    # Tanimoto cannot separate them.
+    unchanged = fp.sum(axis=1) == 0
+    print(f"  {int(unchanged.sum())} reactions show no fingerprint change "
+          f"after stripping; grouped together as 'nochange'")
+    sim = tanimoto_matrix(fp)
+    tanimoto_columns = []
+    for threshold in a.tanimoto:
+        column = f"reaction_group_t{int(round(threshold * 100)):02d}"
+        labels = butina_clusters(sim, threshold).astype(str)
+        labels[unchanged] = "nochange"
+        df[column] = labels
+        tanimoto_columns.append(column)
+        describe(df, column)
+    del sim, fp
 
     # --- scheme 2 ---
     if a.skip_protein:
@@ -217,8 +314,8 @@ def main() -> None:
                      f"write a partial grouping")
         describe(df, "protein_cluster")
 
-    cols = ["MASTER_ID", "accession", "ec_class", "protein_cluster",
-            "scaffold_group", "primary_substrate"]
+    cols = (["MASTER_ID", "accession", "ec_class", "protein_cluster",
+             "scaffold_group"] + tanimoto_columns + ["primary_substrate"])
     a.out.parent.mkdir(parents=True, exist_ok=True)
     df[cols].to_csv(a.out, sep="\t", index=False)
     print(f"\nwrote   {a.out}")

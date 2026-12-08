@@ -12,6 +12,13 @@ reproducible without re-running this.
               together, so no close homologue of a training enzyme is in test.
   3 scaffold  GroupShuffleSplit on Murcko scaffold of the primary substrate.
               Whole scaffold families move together.
+  4 reaction40 / reaction60
+              GroupShuffleSplit on Butina clusters of the reaction's difference
+              fingerprint, at Tanimoto 0.4 and 0.6. Tests whether the reaction
+              arm generalises to transformations it has not seen, which scheme 3
+              does not: scheme 3 only controls the substrate's ring system, so a
+              near-identical transformation on a different scaffold can still
+              straddle it. Two thresholds, as a sensitivity check.
 
 Why 5 seeds: a group split moves whole groups, so a single draw can be lucky or
 unlucky in ways a random split is not. Averaging over seeds shows whether a
@@ -39,6 +46,8 @@ SCHEMES: dict[str, str | None] = {
     "random": None,
     "protein": "protein_cluster",
     "scaffold": "scaffold_group",
+    "reaction40": "reaction_group_t40",
+    "reaction60": "reaction_group_t60",
 }
 N_SEEDS = 5
 TEST_SIZE = 0.20
