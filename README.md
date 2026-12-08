@@ -1,0 +1,204 @@
+# Enzyme class prediction: how much does the split scheme matter?
+
+Predicts the **broad enzyme class** of a reaction — EC 1 (oxidoreductase),
+EC 2 (transferase) or EC 3 (hydrolase) — from protein sequence features,
+reaction structure features, or both.
+
+**The classifier is not the point.** The point is a benchmark of how much
+reported performance depends on how you split the data. The same model and the
+same features score very differently depending on whether test examples are
+genuinely unfamiliar, and the size of that gap differs by feature type.
+
+This predicts 3 broad classes. It does **not** predict enzyme function, EC
+subclass, or substrate specificity.
+
+## Result
+
+Macro-F1, RandomForest, mean of 5 seeds. Dummy baseline 0.21–0.22.
+
+| feature arm | random | protein clustered | scaffold clustered | reaction T=0.4 | reaction T=0.6 |
+|---|---|---|---|---|---|
+| A protein | 0.590 | **0.397** | 0.542 | 0.471 | 0.536 |
+| B reaction | 0.975 | 0.963 | 0.968 | 0.967 | 0.954 |
+| C both | 0.969 | 0.950 | 0.966 | 0.959 | 0.946 |
+| B′ reaction, cofactors stripped | 0.911 | 0.874 | 0.873 | **0.827** | 0.832 |
+
+![macro-F1 by arm and split scheme](results/macro_f1_by_split.png)
+
+Three findings:
+
+**1. Sequence features do not survive the removal of homology.** Arm A falls
+0.590 → 0.397 when proteins above 30% sequence identity are forced onto the same
+side of the split — most of the way back to the 0.215 floor. The confusion
+matrices show this is not a uniform decline: EC 3 recall collapses from 27% to
+**5%**, with 54% of hydrolases predicted as oxidoreductases. The model does not
+get uniformly worse, it abandons the smallest class.
+
+**2. Reaction features do survive it.** Arm B holds 0.975 → 0.967 even when test
+reactions share under 40% of their changed substructures with anything in
+training. The drops are within the seed-to-seed spread (±0.011).
+
+The honest reading is that this is *not* mainly a sign of a strong model. EC
+class is substantially a **definition** of reaction type — a hydrolase adds the
+atoms of water across a bond, a transferase moves an intact group — and the
+difference fingerprint sees that transformation directly. Supporting evidence:
+clustering reactions by transformation similarity puts 62–87% of rows into
+single-class groups, versus 39% for substrate-scaffold groups. The label is
+close to a function of the feature, which is why the task is nearly saturated
+from the reaction side.
+
+**3. Part of that robustness is cofactor identity.** Stripping cofactors
+(arm B′) costs little on the random split (0.975 → 0.911) but much more on the
+transformation-clustered splits (0.967 → 0.827). So arm B partly recognises
+NAD(P)H, ATP and CoA as class markers; once those are gone, performance becomes
+sensitive to whether the specific transformation was seen in training.
+
+Per-class metrics, degradation deltas and confusion matrices:
+[results/report.md](results/report.md).
+
+## Dataset
+
+3,438 rows, one per Rhea reaction, each carrying both a reaction SMILES and a
+reviewed UniProt sequence, so all feature arms are compared on identical rows.
+
+| EC 1 | EC 2 | EC 3 |
+|---|---|---|
+| 1,633 | 1,240 | 565 |
+
+Built from [Rhea](https://www.rhea-db.org/) (`rhea2ec`, `rhea-reaction-smiles`,
+`rhea2uniprot_sprot`) joined to UniProt sequences over REST.
+
+One schema detail worth recording, since it is not obvious from the file names:
+Rhea gives each reaction a *master* ID plus directional IDs at master+1, +2, +3.
+**EC numbers attach only to master IDs; reaction SMILES only to directional
+IDs**, so the join goes through master+1. Also, `rhea-reaction-smiles.tsv` has
+no header row.
+
+Filters, in order, with cost:
+
+| filter | reactions remaining |
+|---|---|
+| master reactions with an EC | 7,711 |
+| EC maps to a single top-level class | 7,708 |
+| restricted to EC 1/2/3 | 6,136 |
+| has a reaction SMILES | 5,909 |
+| no `*` (generic R-group / polymer stub) | 4,387 |
+| RDKit-parseable | 4,387 |
+| has a reviewed UniProt protein with a usable sequence | 3,438 |
+
+The `*` filter is the expensive one, costing 1,522 reactions: those SMILES carry
+placeholder atoms, so their fingerprints and scaffolds would not be chemically
+meaningful.
+
+**One row per reaction**, not per (protein, reaction) pair. The raw join gives
+182,750 pairs over only 4,950 reactions, so pair-level sampling would place the
+same reaction SMILES in both train and test. Each reaction keeps one
+representative protein, chosen with a fixed seed from a pool of up to 5
+candidates, preferring those with a complete, standard-residue sequence.
+
+## Features
+
+No protein names, EC strings, GO terms or annotation text are used anywhere —
+only the amino-acid sequence and the reaction SMILES.
+
+- **A, protein (421)** — amino-acid composition (20) + dipeptide composition
+  (400, the frequency of each ordered residue pair) + sequence length.
+- **B, reaction (3,072)** — count-based Morgan fingerprints (which circular atom
+  neighbourhoods appear, and how many times) of the substrate side, the product
+  side, and the difference. Counts rather than bits, so `product − substrate`
+  preserves how many copies of a substructure changed.
+- **C, both** — A and B concatenated, built at train time rather than stored.
+- **B′, reaction without cofactors** — B with ubiquitous small molecules, redox
+  cofactors and group carriers removed (water, O₂, CO₂, phosphate, NAD(P)⁺/H,
+  FAD, FMN, Fe-S clusters, ATP/ADP/AMP, CoA, acetyl-CoA, SAM/SAH, UDP/UTP).
+  Matched by molecular formula including charge, with every match logged to
+  `data/processed/cofactors_matched.tsv` for auditing.
+
+## Split schemes
+
+All five produce a ~20% test set, repeated over 5 seeds.
+
+1. **random** — stratified, the optimistic baseline.
+2. **protein clustered** — MMseqs2 `easy-cluster` at 30% identity, 80% coverage;
+   whole clusters move together (3,059 proteins → 1,784 clusters).
+3. **scaffold clustered** — Bemis–Murcko scaffold of the primary substrate
+   (largest component by heavy-atom count after cofactor stripping). Acyclic
+   substrates, 29% of rows, are grouped by their own canonical SMILES rather
+   than pooled into one bin that would hold a third of the data.
+4. **reaction T=0.4 / T=0.6** — Butina clustering of the difference fingerprint
+   by Tanimoto similarity. This is the chemistry analogue of scheme 2: scheme 2
+   groups by sequence similarity and arm A reads sequence; this groups by
+   transformation similarity and arm B reads the transformation.
+
+Verified per split rather than assumed: no group straddles its split, every test
+set contains all three classes, and feature rows align with group rows.
+
+## Models and metric
+
+`DummyClassifier(most_frequent)` as the floor, `LogisticRegression`, and
+`RandomForestClassifier`. Scaling sits inside an sklearn `Pipeline` so it is fit
+on training rows only. `class_weight="balanced"` by default, since macro-F1
+weights classes equally and the training objective should match the metric.
+No hyperparameter tuning. No deep learning, no embeddings, no GPU.
+
+**Macro-F1** is the primary metric: F1 computed per class, then averaged with
+equal weight, so failure on the 565-row EC 3 class costs as much as failure on
+the 1,633-row EC 1 class. Accuracy would reward a model that ignored EC 3.
+
+Split assignments are written to `data/processed/splits.tsv` so results are
+reproducible without re-splitting.
+
+## Limitations
+
+- **Three classes, not seven.** EC 4–7 are excluded by design.
+- **Arm B's score is near the ceiling partly by construction**, since EC class is
+  largely defined by reaction type. Read it as "the reaction side of this task is
+  nearly saturated," not "this model is excellent."
+- **The scaffold split only controls the primary substrate's ring system.** Other
+  components are uncontrolled under that scheme; the reaction-clustered schemes
+  exist because of this.
+- **30% identity is a convention.** Remote homologues below that threshold can
+  still straddle the protein split, so arm A's 0.397 is still an optimistic
+  estimate of performance on a truly novel family.
+- **`GroupShuffleSplit` cannot stratify.** Test class mix drifts up to 3.9% under
+  the scaffold split; per-split mixes are recorded in
+  `results/split_summary.tsv`.
+- **Reaction direction comes from Rhea's left-to-right ID**, which is not
+  necessarily the physiological direction, so "substrate" and "product" are
+  as-written rather than as-catalysed.
+- **The cofactor list is hand-curated** (33 formulas). Two listed entries, FADH⁻
+  and FMNH⁻, never matched any row.
+- **One protein per reaction** means the protein arm sees 3,059 distinct
+  sequences, fewer than the 145,205 available in the raw join.
+
+## Reproducing
+
+Requires Python 3.13 and [MMseqs2](https://github.com/soedinglab/MMseqs2)
+(`brew install mmseqs2` on macOS).
+
+```bash
+python3.13 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+./run_all.sh
+```
+
+`rdkit` is pinned to 2025.09.6 deliberately: in 2026.09.3, `MurckoDecompose`
+raises `RuntimeError: bad any cast` on every molecule, which breaks scaffold
+splitting.
+
+Each script also runs standalone and reads and writes files; `run_all.sh` just
+orders them.
+
+## Layout
+
+```
+src/fetch.py      download Rhea tables; batch-fetch UniProt sequences
+src/clean.py      join, filter, choose one representative protein per reaction
+src/features.py   build arms A, B, B'
+src/cluster.py    protein / scaffold / transformation groupings
+src/split.py      5 schemes x 5 seeds, assignments saved to disk
+src/train.py      4 arms x 5 schemes x 5 seeds x 3 models = 300 fits
+src/report.py     tables, macro-F1 figure, confusion matrices
+results/          metrics.json, report.md, PNGs, per-split summary
+data/             gitignored; rebuilt by run_all.sh
+```

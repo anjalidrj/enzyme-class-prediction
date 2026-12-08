@@ -101,7 +101,7 @@
           49
         ]
       ],
-      "fit_seconds": 0.2
+      "fit_seconds": 0.1
     },
     {
       "arm": "protein",
@@ -149,7 +149,7 @@
           32
         ]
       ],
-      "fit_seconds": 3.9
+      "fit_seconds": 3.1
     },
     {
       "arm": "protein",
@@ -437,7 +437,7 @@
           29
         ]
       ],
-      "fit_seconds": 3.6
+      "fit_seconds": 3.2
     },
     {
       "arm": "protein",
@@ -581,7 +581,7 @@
           26
         ]
       ],
-      "fit_seconds": 4.9
+      "fit_seconds": 3.2
     },
     {
       "arm": "protein",
@@ -725,7 +725,7 @@
           30
         ]
       ],
-      "fit_seconds": 3.5
+      "fit_seconds": 3.2
     },
     {
       "arm": "protein",
@@ -869,7 +869,7 @@
           5
         ]
       ],
-      "fit_seconds": 3.4
+      "fit_seconds": 3.5
     },
     {
       "arm": "protein",
@@ -965,7 +965,7 @@
           43
         ]
       ],
-      "fit_seconds": 0.1
+      "fit_seconds": 0.2
     },
     {
       "arm": "protein",
@@ -1013,7 +1013,7 @@
           6
         ]
       ],
-      "fit_seconds": 3.2
+      "fit_seconds": 3.4
     },
     {
       "arm": "protein",
@@ -1157,7 +1157,7 @@
           4
         ]
       ],
-      "fit_seconds": 6.5
+      "fit_seconds": 3.3
     },
     {
       "arm": "protein",
@@ -1253,7 +1253,7 @@
           30
         ]
       ],
-      "fit_seconds": 0.2
+      "fit_seconds": 0.1
     },
     {
       "arm": "protein",
@@ -1301,7 +1301,7 @@
           6
         ]
       ],
-      "fit_seconds": 5.3
+      "fit_seconds": 3.1
     },
     {
       "arm": "protein",
@@ -1589,7 +1589,7 @@
           20
         ]
       ],
-      "fit_seconds": 3.4
+      "fit_seconds": 3.3
     },
     {
       "arm": "protein",
@@ -1733,7 +1733,7 @@
           18
         ]
       ],
-      "fit_seconds": 3.7
+      "fit_seconds": 3.4
     },
     {
       "arm": "protein",
@@ -1877,7 +1877,7 @@
           21
         ]
       ],
-      "fit_seconds": 3.6
+      "fit_seconds": 3.4
     },
     {
       "arm": "protein",
@@ -2021,7 +2021,7 @@
           26
         ]
       ],
-      "fit_seconds": 4.8
+      "fit_seconds": 3.3
     },
     {
       "arm": "protein",
@@ -2165,7 +2165,7 @@
           19
         ]
       ],
-      "fit_seconds": 3.4
+      "fit_seconds": 3.2
     },
     {
       "arm": "protein",
@@ -2309,7 +2309,7 @@
           19
         ]
       ],
-      "fit_seconds": 3.6
+      "fit_seconds": 2.9
     },
     {
       "arm": "protein",
@@ -2453,7 +2453,7 @@
           15
         ]
       ],
-      "fit_seconds": 7.3
+      "fit_seconds": 3.5
     },
     {
       "arm": "protein",
@@ -2597,7 +2597,7 @@
           28
         ]
       ],
-      "fit_seconds": 3.6
+      "fit_seconds": 2.9
     },
     {
       "arm": "protein",
@@ -2885,7 +2885,7 @@
           24
         ]
       ],
-      "fit_seconds": 3.2
+      "fit_seconds": 3.3
     },
     {
       "arm": "protein",
@@ -3029,7 +3029,7 @@
           19
         ]
       ],
-      "fit_seconds": 3.8
+      "fit_seconds": 3.6
     },
     {
       "arm": "protein",
@@ -3173,7 +3173,7 @@
           16
         ]
       ],
-      "fit_seconds": 3.3
+      "fit_seconds": 6.4
     },
     {
       "arm": "protein",
@@ -3317,7 +3317,7 @@
           19
         ]
       ],
-      "fit_seconds": 3.9
+      "fit_seconds": 4.8
     },
     {
       "arm": "protein",
@@ -3461,7 +3461,7 @@
           39
         ]
       ],
-      "fit_seconds": 3.7
+      "fit_seconds": 3.2
     },
     {
       "arm": "protein",
@@ -3605,7 +3605,7 @@
           15
         ]
       ],
-      "fit_seconds": 3.8
+      "fit_seconds": 3.2
     },
     {
       "arm": "reaction",
@@ -3749,7 +3749,7 @@
           108
         ]
       ],
-      "fit_seconds": 1.4
+      "fit_seconds": 1.3
     },
     {
       "arm": "reaction",
@@ -3845,7 +3845,7 @@
           109
         ]
       ],
-      "fit_seconds": 0.5
+      "fit_seconds": 0.4
     },
     {
       "arm": "reaction",
@@ -3893,7 +3893,7 @@
           111
         ]
       ],
-      "fit_seconds": 2.2
+      "fit_seconds": 1.5
     },
     {
       "arm": "reaction",
@@ -3989,7 +3989,7 @@
           109
         ]
       ],
-      "fit_seconds": 2.1
+      "fit_seconds": 0.3
     },
     {
       "arm": "reaction",
@@ -4037,7 +4037,7 @@
           111
         ]
       ],
-      "fit_seconds": 2.1
+      "fit_seconds": 1.3
     },
     {
       "arm": "reaction",
@@ -4181,7 +4181,7 @@
           109
         ]
       ],
-      "fit_seconds": 1.5
+      "fit_seconds": 1.3
     },
     {
       "arm": "reaction",
@@ -4757,7 +4757,7 @@
           111
         ]
       ],
-      "fit_seconds": 1.5
+      "fit_seconds": 1.4
     },
     {
       "arm": "reaction",
@@ -4901,7 +4901,7 @@
           102
         ]
       ],
-      "fit_seconds": 1.4
+      "fit_seconds": 1.3
     },
     {
       "arm": "reaction",
@@ -4997,7 +4997,7 @@
           111
         ]
       ],
-      "fit_seconds": 0.4
+      "fit_seconds": 0.3
     },
     {
       "arm": "reaction",
@@ -5045,7 +5045,7 @@
           118
         ]
       ],
-      "fit_seconds": 1.4
+      "fit_seconds": 1.3
     },
     {
       "arm": "reaction",
@@ -5189,7 +5189,7 @@
           91
         ]
       ],
-      "fit_seconds": 1.5
+      "fit_seconds": 1.4
     },
     {
       "arm": "reaction",
@@ -5333,7 +5333,7 @@
           99
         ]
       ],
-      "fit_seconds": 1.6
+      "fit_seconds": 1.9
     },
     {
       "arm": "reaction",
@@ -5429,7 +5429,7 @@
           76
         ]
       ],
-      "fit_seconds": 0.5
+      "fit_seconds": 1.2
     },
     {
       "arm": "reaction",
@@ -5477,7 +5477,7 @@
           78
         ]
       ],
-      "fit_seconds": 1.8
+      "fit_seconds": 2.6
     },
     {
       "arm": "reaction",
@@ -5861,7 +5861,7 @@
           137
         ]
       ],
-      "fit_seconds": 0.4
+      "fit_seconds": 0.3
     },
     {
       "arm": "reaction",
@@ -6149,7 +6149,7 @@
           133
         ]
       ],
-      "fit_seconds": 0.4
+      "fit_seconds": 0.3
     },
     {
       "arm": "reaction",
@@ -6197,7 +6197,7 @@
           129
         ]
       ],
-      "fit_seconds": 1.4
+      "fit_seconds": 1.3
     },
     {
       "arm": "reaction",
@@ -6293,7 +6293,7 @@
           168
         ]
       ],
-      "fit_seconds": 0.4
+      "fit_seconds": 0.3
     },
     {
       "arm": "reaction",
@@ -6629,7 +6629,7 @@
           86
         ]
       ],
-      "fit_seconds": 1.4
+      "fit_seconds": 1.3
     },
     {
       "arm": "reaction",
@@ -6869,7 +6869,7 @@
           69
         ]
       ],
-      "fit_seconds": 0.4
+      "fit_seconds": 0.3
     },
     {
       "arm": "reaction",
@@ -6917,7 +6917,7 @@
           75
         ]
       ],
-      "fit_seconds": 1.5
+      "fit_seconds": 1.4
     },
     {
       "arm": "reaction",
@@ -7061,7 +7061,7 @@
           124
         ]
       ],
-      "fit_seconds": 1.9
+      "fit_seconds": 1.4
     },
     {
       "arm": "reaction",
@@ -7157,7 +7157,7 @@
           105
         ]
       ],
-      "fit_seconds": 0.5
+      "fit_seconds": 0.4
     },
     {
       "arm": "reaction",
@@ -7205,7 +7205,7 @@
           113
         ]
       ],
-      "fit_seconds": 2.5
+      "fit_seconds": 1.4
     },
     {
       "arm": "both",
@@ -7301,7 +7301,7 @@
           108
         ]
       ],
-      "fit_seconds": 0.5
+      "fit_seconds": 0.4
     },
     {
       "arm": "both",
@@ -7349,7 +7349,7 @@
           106
         ]
       ],
-      "fit_seconds": 3.6
+      "fit_seconds": 2.3
     },
     {
       "arm": "both",
@@ -7445,7 +7445,7 @@
           109
         ]
       ],
-      "fit_seconds": 1.8
+      "fit_seconds": 0.4
     },
     {
       "arm": "both",
@@ -7493,7 +7493,7 @@
           111
         ]
       ],
-      "fit_seconds": 6.7
+      "fit_seconds": 2.3
     },
     {
       "arm": "both",
@@ -7589,7 +7589,7 @@
           111
         ]
       ],
-      "fit_seconds": 1.9
+      "fit_seconds": 0.3
     },
     {
       "arm": "both",
@@ -7637,7 +7637,7 @@
           110
         ]
       ],
-      "fit_seconds": 4.9
+      "fit_seconds": 2.2
     },
     {
       "arm": "both",
@@ -7733,7 +7733,7 @@
           105
         ]
       ],
-      "fit_seconds": 0.5
+      "fit_seconds": 0.4
     },
     {
       "arm": "both",
@@ -7781,7 +7781,7 @@
           108
         ]
       ],
-      "fit_seconds": 4.7
+      "fit_seconds": 2.2
     },
     {
       "arm": "both",
@@ -8069,7 +8069,7 @@
           82
         ]
       ],
-      "fit_seconds": 2.3
+      "fit_seconds": 2.5
     },
     {
       "arm": "both",
@@ -8165,7 +8165,7 @@
           87
         ]
       ],
-      "fit_seconds": 0.3
+      "fit_seconds": 0.7
     },
     {
       "arm": "both",
@@ -8213,7 +8213,7 @@
           87
         ]
       ],
-      "fit_seconds": 2.3
+      "fit_seconds": 2.6
     },
     {
       "arm": "both",
@@ -8309,7 +8309,7 @@
           104
         ]
       ],
-      "fit_seconds": 0.4
+      "fit_seconds": 0.5
     },
     {
       "arm": "both",
@@ -8357,7 +8357,7 @@
           109
         ]
       ],
-      "fit_seconds": 2.3
+      "fit_seconds": 2.4
     },
     {
       "arm": "both",
@@ -8933,7 +8933,7 @@
           99
         ]
       ],
-      "fit_seconds": 2.6
+      "fit_seconds": 2.5
     },
     {
       "arm": "both",
@@ -9077,7 +9077,7 @@
           78
         ]
       ],
-      "fit_seconds": 2.4
+      "fit_seconds": 2.5
     },
     {
       "arm": "both",
@@ -9365,7 +9365,7 @@
           104
         ]
       ],
-      "fit_seconds": 4.6
+      "fit_seconds": 2.2
     },
     {
       "arm": "both",
@@ -9509,7 +9509,7 @@
           142
         ]
       ],
-      "fit_seconds": 3.9
+      "fit_seconds": 2.1
     },
     {
       "arm": "both",
@@ -9653,7 +9653,7 @@
           70
         ]
       ],
-      "fit_seconds": 2.4
+      "fit_seconds": 2.3
     },
     {
       "arm": "both",
@@ -9941,7 +9941,7 @@
           179
         ]
       ],
-      "fit_seconds": 2.1
+      "fit_seconds": 2.2
     },
     {
       "arm": "both",
@@ -10085,7 +10085,7 @@
           108
         ]
       ],
-      "fit_seconds": 2.7
+      "fit_seconds": 2.2
     },
     {
       "arm": "both",
@@ -10229,7 +10229,7 @@
           84
         ]
       ],
-      "fit_seconds": 2.5
+      "fit_seconds": 2.3
     },
     {
       "arm": "both",
@@ -10613,7 +10613,7 @@
           116
         ]
       ],
-      "fit_seconds": 0.3
+      "fit_seconds": 0.4
     },
     {
       "arm": "both",
@@ -10661,7 +10661,7 @@
           123
         ]
       ],
-      "fit_seconds": 2.2
+      "fit_seconds": 2.3
     },
     {
       "arm": "both",
@@ -10949,7 +10949,7 @@
           93
         ]
       ],
-      "fit_seconds": 2.0
+      "fit_seconds": 1.8
     },
     {
       "arm": "reaction_nc",
@@ -11237,7 +11237,7 @@
           100
         ]
       ],
-      "fit_seconds": 1.8
+      "fit_seconds": 2.5
     },
     {
       "arm": "reaction_nc",
@@ -11333,7 +11333,7 @@
           87
         ]
       ],
-      "fit_seconds": 0.5
+      "fit_seconds": 0.9
     },
     {
       "arm": "reaction_nc",
@@ -11381,7 +11381,7 @@
           94
         ]
       ],
-      "fit_seconds": 2.0
+      "fit_seconds": 4.3
     },
     {
       "arm": "reaction_nc",
@@ -11477,7 +11477,7 @@
           84
         ]
       ],
-      "fit_seconds": 0.6
+      "fit_seconds": 0.5
     },
     {
       "arm": "reaction_nc",
@@ -11525,7 +11525,7 @@
           91
         ]
       ],
-      "fit_seconds": 1.9
+      "fit_seconds": 3.0
     },
     {
       "arm": "reaction_nc",
@@ -11621,7 +11621,7 @@
           63
         ]
       ],
-      "fit_seconds": 0.6
+      "fit_seconds": 1.9
     },
     {
       "arm": "reaction_nc",
@@ -11669,7 +11669,7 @@
           64
         ]
       ],
-      "fit_seconds": 2.4
+      "fit_seconds": 2.8
     },
     {
       "arm": "reaction_nc",
@@ -11765,7 +11765,7 @@
           66
         ]
       ],
-      "fit_seconds": 0.8
+      "fit_seconds": 3.6
     },
     {
       "arm": "reaction_nc",
@@ -11813,7 +11813,7 @@
           79
         ]
       ],
-      "fit_seconds": 4.5
+      "fit_seconds": 2.8
     },
     {
       "arm": "reaction_nc",
@@ -11909,7 +11909,7 @@
           87
         ]
       ],
-      "fit_seconds": 0.8
+      "fit_seconds": 1.0
     },
     {
       "arm": "reaction_nc",
@@ -11957,7 +11957,7 @@
           95
         ]
       ],
-      "fit_seconds": 2.2
+      "fit_seconds": 5.7
     },
     {
       "arm": "reaction_nc",
@@ -12053,7 +12053,7 @@
           76
         ]
       ],
-      "fit_seconds": 1.1
+      "fit_seconds": 1.5
     },
     {
       "arm": "reaction_nc",
@@ -12101,7 +12101,7 @@
           83
         ]
       ],
-      "fit_seconds": 1.9
+      "fit_seconds": 2.6
     },
     {
       "arm": "reaction_nc",
@@ -12245,7 +12245,7 @@
           99
         ]
       ],
-      "fit_seconds": 2.4
+      "fit_seconds": 1.8
     },
     {
       "arm": "reaction_nc",
@@ -12533,7 +12533,7 @@
           63
         ]
       ],
-      "fit_seconds": 1.9
+      "fit_seconds": 2.0
     },
     {
       "arm": "reaction_nc",
@@ -12629,7 +12629,7 @@
           58
         ]
       ],
-      "fit_seconds": 0.6
+      "fit_seconds": 0.7
     },
     {
       "arm": "reaction_nc",
@@ -12677,7 +12677,7 @@
           70
         ]
       ],
-      "fit_seconds": 1.9
+      "fit_seconds": 2.3
     },
     {
       "arm": "reaction_nc",
@@ -12821,7 +12821,7 @@
           73
         ]
       ],
-      "fit_seconds": 1.9
+      "fit_seconds": 1.8
     },
     {
       "arm": "reaction_nc",
@@ -12917,7 +12917,7 @@
           81
         ]
       ],
-      "fit_seconds": 0.6
+      "fit_seconds": 0.7
     },
     {
       "arm": "reaction_nc",
@@ -12965,7 +12965,7 @@
           89
         ]
       ],
-      "fit_seconds": 1.8
+      "fit_seconds": 1.9
     },
     {
       "arm": "reaction_nc",
@@ -13109,7 +13109,7 @@
           104
         ]
       ],
-      "fit_seconds": 1.7
+      "fit_seconds": 1.6
     },
     {
       "arm": "reaction_nc",
@@ -13349,7 +13349,7 @@
           94
         ]
       ],
-      "fit_seconds": 0.6
+      "fit_seconds": 0.7
     },
     {
       "arm": "reaction_nc",
@@ -13397,7 +13397,7 @@
           104
         ]
       ],
-      "fit_seconds": 1.7
+      "fit_seconds": 2.1
     },
     {
       "arm": "reaction_nc",
@@ -13493,7 +13493,7 @@
           99
         ]
       ],
-      "fit_seconds": 0.5
+      "fit_seconds": 0.6
     },
     {
       "arm": "reaction_nc",
@@ -13541,7 +13541,7 @@
           131
         ]
       ],
-      "fit_seconds": 1.9
+      "fit_seconds": 3.2
     },
     {
       "arm": "reaction_nc",
@@ -13685,7 +13685,7 @@
           92
         ]
       ],
-      "fit_seconds": 1.9
+      "fit_seconds": 1.8
     },
     {
       "arm": "reaction_nc",
@@ -13781,7 +13781,7 @@
           65
         ]
       ],
-      "fit_seconds": 0.5
+      "fit_seconds": 0.6
     },
     {
       "arm": "reaction_nc",
@@ -13829,7 +13829,7 @@
           66
         ]
       ],
-      "fit_seconds": 1.8
+      "fit_seconds": 2.0
     },
     {
       "arm": "reaction_nc",
@@ -13973,7 +13973,7 @@
           79
         ]
       ],
-      "fit_seconds": 1.7
+      "fit_seconds": 1.8
     },
     {
       "arm": "reaction_nc",
