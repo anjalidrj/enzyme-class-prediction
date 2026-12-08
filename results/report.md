@@ -20,6 +20,18 @@ Macro-F1, mean of 5 seeds ± standard deviation across seeds. Dummy floor 0.218.
 | C both | 0.953 ±0.004 | 0.916 ±0.014 | 0.936 ±0.007 | 0.910 ±0.009 | 0.913 ±0.010 |
 | B' no cofactors | 0.810 ±0.018 | 0.739 ±0.025 | 0.707 ±0.018 | 0.654 ±0.025 | 0.672 ±0.030 |
 
+## BLAST top-hit baseline
+
+Nearest-neighbour: each test protein takes the class of its best BLAST hit against a database built from training rows only. Queries with no hit fall back to the most frequent training class.
+
+| scheme | macro-F1 | no-hit rate | median identity of top hit |
+|---|---|---|---|
+| random | 0.852 ±0.009 | 14.6% | 43% |
+| protein clustered | 0.750 ±0.018 | 25.3% | 29% |
+| scaffold clustered | 0.818 ±0.017 | 20.1% | 38% |
+| reaction T=0.4 | 0.716 ±0.060 | 26.8% | 35% |
+| reaction T=0.6 | 0.784 ±0.024 | 21.7% | 37% |
+
 ## Degradation from the random split
 
 Change in macro-F1 relative to the random split (randomforest). Negative means the harder split hurt.

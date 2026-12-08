@@ -22,19 +22,38 @@ Macro-F1, RandomForest, mean of 5 seeds. Dummy baseline 0.21–0.22.
 | B reaction | 0.975 | 0.963 | 0.968 | 0.967 | 0.954 |
 | C both | 0.969 | 0.950 | 0.966 | 0.959 | 0.946 |
 | B′ reaction, cofactors stripped | 0.911 | 0.874 | 0.873 | **0.827** | 0.832 |
+| BLAST top-hit (sequence, no ML) | 0.852 | **0.750** | 0.818 | 0.716 | 0.784 |
 
 ![macro-F1 by arm and split scheme](results/macro_f1_by_split.png)
 
-Three findings:
+Four findings:
 
-**1. Sequence features do not survive the removal of homology.** Arm A falls
-0.590 → 0.397 when proteins above 30% sequence identity are forced onto the same
-side of the split — most of the way back to the 0.215 floor. The confusion
-matrices show this is not a uniform decline: EC 3 recall collapses from 27% to
-**5%**, with 54% of hydrolases predicted as oxidoreductases. The model does not
-get uniformly worse, it abandons the smallest class.
+**1. Sequence composition features do not survive the removal of homology.**
+Arm A falls 0.590 → 0.397 when proteins above 30% sequence identity are forced
+onto the same side of the split — most of the way back to the 0.215 floor. The
+confusion matrices show this is not a uniform decline: EC 3 recall collapses
+from 27% to **5%**, with 54% of hydrolases predicted as oxidoreductases. The
+model does not get uniformly worse, it abandons the smallest class.
 
-**2. Reaction features do survive it.** Arm B holds 0.975 → 0.967 even when test
+**2. BLAST beats the learned protein arm everywhere, by a lot.** A plain
+nearest-neighbour baseline — take the EC class of the best BLAST hit against a
+database of training sequences only — scores 0.750 under protein clustering,
+against arm A's 0.397. It does this while falling back to the majority class
+for a quarter of queries that have no hit at all.
+
+The reason is that amino-acid and dipeptide composition discard residue
+*order*, keeping only a global summary, whereas alignment compares actual
+positions and still detects homology below the clustering threshold: the median
+top-hit identity under protein clustering is 29%, right at the 30% cutoff, and
+that is enough. Clustering removes *close* relatives, not *detectable* ones.
+
+So the honest conclusion is that **arm A is a weak model of a tractable
+problem**, not evidence that sequence cannot predict EC class. A fair ML
+comparison would need features that preserve order — profiles, k-mer
+embeddings, or a pretrained protein language model — all deliberately out of
+scope here.
+
+**3. Reaction features do survive it.** Arm B holds 0.975 → 0.967 even when test
 reactions share under 40% of their changed substructures with anything in
 training. The drops are within the seed-to-seed spread (±0.011).
 
@@ -47,7 +66,7 @@ single-class groups, versus 39% for substrate-scaffold groups. The label is
 close to a function of the feature, which is why the task is nearly saturated
 from the reaction side.
 
-**3. Part of that robustness is cofactor identity.** Stripping cofactors
+**4. Part of that robustness is cofactor identity.** Stripping cofactors
 (arm B′) costs little on the random split (0.975 → 0.911) but much more on the
 transformation-clustered splits (0.967 → 0.827). So arm B partly recognises
 NAD(P)H, ATP and CoA as class markers; once those are gone, performance becomes
@@ -141,6 +160,12 @@ on training rows only. `class_weight="balanced"` by default, since macro-F1
 weights classes equally and the training objective should match the metric.
 No hyperparameter tuning. No deep learning, no embeddings, no GPU.
 
+A **BLAST top-hit** baseline runs alongside, outside the sklearn grid because it
+needs raw sequences rather than feature matrices. `makeblastdb` is built inside
+each split from training rows only. It does not use `-max_target_seqs 1`, which
+returns the first hit found rather than a guaranteed best one; 25 hits are kept
+and the best bitscore chosen explicitly.
+
 **Macro-F1** is the primary metric: F1 computed per class, then averaged with
 equal weight, so failure on the 565-row EC 3 class costs as much as failure on
 the 1,633-row EC 1 class. Accuracy would reward a model that ignored EC 3.
@@ -170,11 +195,15 @@ reproducible without re-splitting.
   and FMNH⁻, never matched any row.
 - **One protein per reaction** means the protein arm sees 3,059 distinct
   sequences, fewer than the 145,205 available in the raw join.
+- **Arm A is a weak representation, not a fair test of sequence-based ML.**
+  Composition features discard residue order, and BLAST beats them on every
+  split. Order-preserving features were out of scope; the comparison that
+  matters for "can sequence predict EC class" is BLAST's, not arm A's.
 
 ## Reproducing
 
-Requires Python 3.13 and [MMseqs2](https://github.com/soedinglab/MMseqs2)
-(`brew install mmseqs2` on macOS).
+Requires Python 3.13, [MMseqs2](https://github.com/soedinglab/MMseqs2) and
+BLAST+ (`brew install mmseqs2 blast` on macOS).
 
 ```bash
 python3.13 -m venv .venv
@@ -198,6 +227,7 @@ src/features.py   build arms A, B, B'
 src/cluster.py    protein / scaffold / transformation groupings
 src/split.py      5 schemes x 5 seeds, assignments saved to disk
 src/train.py      4 arms x 5 schemes x 5 seeds x 3 models = 300 fits
+src/blast_baseline.py  nearest-neighbour baseline, train-only BLAST database
 src/report.py     tables, macro-F1 figure, confusion matrices
 results/          metrics.json, report.md, PNGs, per-split summary
 data/             gitignored; rebuilt by run_all.sh

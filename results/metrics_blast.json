@@ -1,0 +1,1261 @@
+{
+  "classes": [
+    "1",
+    "2",
+    "3"
+  ],
+  "evalue": 0.001,
+  "n_rows": 3438,
+  "results": [
+    {
+      "arm": "protein",
+      "scheme": "random",
+      "seed": 0,
+      "model": "blast_tophit",
+      "n_train": 2750,
+      "n_test": 688,
+      "macro_f1": 0.8481,
+      "accuracy": 0.8663,
+      "no_hit_rate": 0.1483,
+      "median_pident": 43.3,
+      "per_class": {
+        "1": {
+          "precision": 0.8015,
+          "recall": 0.9878,
+          "f1": 0.8849,
+          "support": 327
+        },
+        "2": {
+          "precision": 0.9563,
+          "recall": 0.7944,
+          "f1": 0.8678,
+          "support": 248
+        },
+        "3": {
+          "precision": 0.962,
+          "recall": 0.6726,
+          "f1": 0.7917,
+          "support": 113
+        }
+      },
+      "confusion_matrix": [
+        [
+          323,
+          3,
+          1
+        ],
+        [
+          49,
+          197,
+          2
+        ],
+        [
+          31,
+          6,
+          76
+        ]
+      ],
+      "fit_seconds": 10.0
+    },
+    {
+      "arm": "protein",
+      "scheme": "random",
+      "seed": 1,
+      "model": "blast_tophit",
+      "n_train": 2750,
+      "n_test": 688,
+      "macro_f1": 0.8558,
+      "accuracy": 0.8721,
+      "no_hit_rate": 0.1468,
+      "median_pident": 45.1,
+      "per_class": {
+        "1": {
+          "precision": 0.8095,
+          "recall": 0.9878,
+          "f1": 0.8898,
+          "support": 327
+        },
+        "2": {
+          "precision": 0.9704,
+          "recall": 0.7944,
+          "f1": 0.8736,
+          "support": 248
+        },
+        "3": {
+          "precision": 0.9302,
+          "recall": 0.708,
+          "f1": 0.804,
+          "support": 113
+        }
+      },
+      "confusion_matrix": [
+        [
+          323,
+          2,
+          2
+        ],
+        [
+          47,
+          197,
+          4
+        ],
+        [
+          29,
+          4,
+          80
+        ]
+      ],
+      "fit_seconds": 10.1
+    },
+    {
+      "arm": "protein",
+      "scheme": "random",
+      "seed": 2,
+      "model": "blast_tophit",
+      "n_train": 2750,
+      "n_test": 688,
+      "macro_f1": 0.8383,
+      "accuracy": 0.8605,
+      "no_hit_rate": 0.141,
+      "median_pident": 44.8,
+      "per_class": {
+        "1": {
+          "precision": 0.806,
+          "recall": 0.9786,
+          "f1": 0.884,
+          "support": 327
+        },
+        "2": {
+          "precision": 0.9606,
+          "recall": 0.7863,
+          "f1": 0.8647,
+          "support": 248
+        },
+        "3": {
+          "precision": 0.875,
+          "recall": 0.6814,
+          "f1": 0.7662,
+          "support": 113
+        }
+      },
+      "confusion_matrix": [
+        [
+          320,
+          3,
+          4
+        ],
+        [
+          46,
+          195,
+          7
+        ],
+        [
+          31,
+          5,
+          77
+        ]
+      ],
+      "fit_seconds": 11.5
+    },
+    {
+      "arm": "protein",
+      "scheme": "random",
+      "seed": 3,
+      "model": "blast_tophit",
+      "n_train": 2750,
+      "n_test": 688,
+      "macro_f1": 0.8618,
+      "accuracy": 0.8735,
+      "no_hit_rate": 0.1512,
+      "median_pident": 42.2,
+      "per_class": {
+        "1": {
+          "precision": 0.8034,
+          "recall": 1.0,
+          "f1": 0.891,
+          "support": 327
+        },
+        "2": {
+          "precision": 0.9698,
+          "recall": 0.7782,
+          "f1": 0.8635,
+          "support": 248
+        },
+        "3": {
+          "precision": 0.9878,
+          "recall": 0.7168,
+          "f1": 0.8308,
+          "support": 113
+        }
+      },
+      "confusion_matrix": [
+        [
+          327,
+          0,
+          0
+        ],
+        [
+          54,
+          193,
+          1
+        ],
+        [
+          26,
+          6,
+          81
+        ]
+      ],
+      "fit_seconds": 1401.0
+    },
+    {
+      "arm": "protein",
+      "scheme": "random",
+      "seed": 4,
+      "model": "blast_tophit",
+      "n_train": 2750,
+      "n_test": 688,
+      "macro_f1": 0.8546,
+      "accuracy": 0.8721,
+      "no_hit_rate": 0.141,
+      "median_pident": 42.0,
+      "per_class": {
+        "1": {
+          "precision": 0.8095,
+          "recall": 0.9878,
+          "f1": 0.8898,
+          "support": 327
+        },
+        "2": {
+          "precision": 0.9706,
+          "recall": 0.7984,
+          "f1": 0.8761,
+          "support": 248
+        },
+        "3": {
+          "precision": 0.9294,
+          "recall": 0.6991,
+          "f1": 0.798,
+          "support": 113
+        }
+      },
+      "confusion_matrix": [
+        [
+          323,
+          3,
+          1
+        ],
+        [
+          45,
+          198,
+          5
+        ],
+        [
+          31,
+          3,
+          79
+        ]
+      ],
+      "fit_seconds": 13.3
+    },
+    {
+      "arm": "protein",
+      "scheme": "protein",
+      "seed": 0,
+      "model": "blast_tophit",
+      "n_train": 2808,
+      "n_test": 630,
+      "macro_f1": 0.7468,
+      "accuracy": 0.7905,
+      "no_hit_rate": 0.2397,
+      "median_pident": 28.6,
+      "per_class": {
+        "1": {
+          "precision": 0.7506,
+          "recall": 0.9667,
+          "f1": 0.845,
+          "support": 330
+        },
+        "2": {
+          "precision": 0.8966,
+          "recall": 0.6075,
+          "f1": 0.7242,
+          "support": 214
+        },
+        "3": {
+          "precision": 0.8167,
+          "recall": 0.5698,
+          "f1": 0.6712,
+          "support": 86
+        }
+      },
+      "confusion_matrix": [
+        [
+          319,
+          9,
+          2
+        ],
+        [
+          75,
+          130,
+          9
+        ],
+        [
+          31,
+          6,
+          49
+        ]
+      ],
+      "fit_seconds": 9.1
+    },
+    {
+      "arm": "protein",
+      "scheme": "protein",
+      "seed": 1,
+      "model": "blast_tophit",
+      "n_train": 2816,
+      "n_test": 622,
+      "macro_f1": 0.7584,
+      "accuracy": 0.7878,
+      "no_hit_rate": 0.2588,
+      "median_pident": 27.8,
+      "per_class": {
+        "1": {
+          "precision": 0.7154,
+          "recall": 0.9693,
+          "f1": 0.8232,
+          "support": 293
+        },
+        "2": {
+          "precision": 0.9434,
+          "recall": 0.6494,
+          "f1": 0.7692,
+          "support": 231
+        },
+        "3": {
+          "precision": 0.8485,
+          "recall": 0.5714,
+          "f1": 0.6829,
+          "support": 98
+        }
+      },
+      "confusion_matrix": [
+        [
+          284,
+          7,
+          2
+        ],
+        [
+          73,
+          150,
+          8
+        ],
+        [
+          40,
+          2,
+          56
+        ]
+      ],
+      "fit_seconds": 8.2
+    },
+    {
+      "arm": "protein",
+      "scheme": "protein",
+      "seed": 2,
+      "model": "blast_tophit",
+      "n_train": 2858,
+      "n_test": 580,
+      "macro_f1": 0.7714,
+      "accuracy": 0.7879,
+      "no_hit_rate": 0.2448,
+      "median_pident": 28.6,
+      "per_class": {
+        "1": {
+          "precision": 0.6827,
+          "recall": 0.9877,
+          "f1": 0.8074,
+          "support": 244
+        },
+        "2": {
+          "precision": 0.95,
+          "recall": 0.6786,
+          "f1": 0.7917,
+          "support": 224
+        },
+        "3": {
+          "precision": 0.9552,
+          "recall": 0.5714,
+          "f1": 0.7151,
+          "support": 112
+        }
+      },
+      "confusion_matrix": [
+        [
+          241,
+          3,
+          0
+        ],
+        [
+          69,
+          152,
+          3
+        ],
+        [
+          43,
+          5,
+          64
+        ]
+      ],
+      "fit_seconds": 9.5
+    },
+    {
+      "arm": "protein",
+      "scheme": "protein",
+      "seed": 3,
+      "model": "blast_tophit",
+      "n_train": 2674,
+      "n_test": 764,
+      "macro_f1": 0.7213,
+      "accuracy": 0.7906,
+      "no_hit_rate": 0.2304,
+      "median_pident": 29.5,
+      "per_class": {
+        "1": {
+          "precision": 0.7461,
+          "recall": 0.9816,
+          "f1": 0.8478,
+          "support": 434
+        },
+        "2": {
+          "precision": 0.9489,
+          "recall": 0.5752,
+          "f1": 0.7163,
+          "support": 226
+        },
+        "3": {
+          "precision": 0.8571,
+          "recall": 0.4615,
+          "f1": 0.6,
+          "support": 104
+        }
+      },
+      "confusion_matrix": [
+        [
+          426,
+          4,
+          4
+        ],
+        [
+          92,
+          130,
+          4
+        ],
+        [
+          53,
+          3,
+          48
+        ]
+      ],
+      "fit_seconds": 10.1
+    },
+    {
+      "arm": "protein",
+      "scheme": "protein",
+      "seed": 4,
+      "model": "blast_tophit",
+      "n_train": 2796,
+      "n_test": 642,
+      "macro_f1": 0.7504,
+      "accuracy": 0.7648,
+      "no_hit_rate": 0.2928,
+      "median_pident": 28.6,
+      "per_class": {
+        "1": {
+          "precision": 0.6548,
+          "recall": 0.9892,
+          "f1": 0.788,
+          "support": 278
+        },
+        "2": {
+          "precision": 0.9673,
+          "recall": 0.6091,
+          "f1": 0.7475,
+          "support": 243
+        },
+        "3": {
+          "precision": 0.9855,
+          "recall": 0.562,
+          "f1": 0.7158,
+          "support": 121
+        }
+      },
+      "confusion_matrix": [
+        [
+          275,
+          2,
+          1
+        ],
+        [
+          95,
+          148,
+          0
+        ],
+        [
+          50,
+          3,
+          68
+        ]
+      ],
+      "fit_seconds": 8.7
+    },
+    {
+      "arm": "protein",
+      "scheme": "scaffold",
+      "seed": 0,
+      "model": "blast_tophit",
+      "n_train": 2866,
+      "n_test": 572,
+      "macro_f1": 0.8047,
+      "accuracy": 0.8374,
+      "no_hit_rate": 0.2133,
+      "median_pident": 37.9,
+      "per_class": {
+        "1": {
+          "precision": 0.7927,
+          "recall": 0.9805,
+          "f1": 0.8766,
+          "support": 308
+        },
+        "2": {
+          "precision": 0.952,
+          "recall": 0.6879,
+          "f1": 0.7987,
+          "support": 173
+        },
+        "3": {
+          "precision": 0.8788,
+          "recall": 0.6374,
+          "f1": 0.7389,
+          "support": 91
+        }
+      },
+      "confusion_matrix": [
+        [
+          302,
+          4,
+          2
+        ],
+        [
+          48,
+          119,
+          6
+        ],
+        [
+          31,
+          2,
+          58
+        ]
+      ],
+      "fit_seconds": 9.8
+    },
+    {
+      "arm": "protein",
+      "scheme": "scaffold",
+      "seed": 1,
+      "model": "blast_tophit",
+      "n_train": 2984,
+      "n_test": 454,
+      "macro_f1": 0.8113,
+      "accuracy": 0.826,
+      "no_hit_rate": 0.2335,
+      "median_pident": 38.9,
+      "per_class": {
+        "1": {
+          "precision": 0.741,
+          "recall": 0.981,
+          "f1": 0.8443,
+          "support": 210
+        },
+        "2": {
+          "precision": 0.964,
+          "recall": 0.7483,
+          "f1": 0.8425,
+          "support": 143
+        },
+        "3": {
+          "precision": 0.9538,
+          "recall": 0.6139,
+          "f1": 0.747,
+          "support": 101
+        }
+      },
+      "confusion_matrix": [
+        [
+          206,
+          1,
+          3
+        ],
+        [
+          36,
+          107,
+          0
+        ],
+        [
+          36,
+          3,
+          62
+        ]
+      ],
+      "fit_seconds": 8.8
+    },
+    {
+      "arm": "protein",
+      "scheme": "scaffold",
+      "seed": 2,
+      "model": "blast_tophit",
+      "n_train": 2960,
+      "n_test": 478,
+      "macro_f1": 0.8433,
+      "accuracy": 0.8661,
+      "no_hit_rate": 0.1423,
+      "median_pident": 37.0,
+      "per_class": {
+        "1": {
+          "precision": 0.8203,
+          "recall": 0.9878,
+          "f1": 0.8963,
+          "support": 245
+        },
+        "2": {
+          "precision": 0.9669,
+          "recall": 0.7548,
+          "f1": 0.8478,
+          "support": 155
+        },
+        "3": {
+          "precision": 0.8871,
+          "recall": 0.7051,
+          "f1": 0.7857,
+          "support": 78
+        }
+      },
+      "confusion_matrix": [
+        [
+          242,
+          0,
+          3
+        ],
+        [
+          34,
+          117,
+          4
+        ],
+        [
+          19,
+          4,
+          55
+        ]
+      ],
+      "fit_seconds": 8.2
+    },
+    {
+      "arm": "protein",
+      "scheme": "scaffold",
+      "seed": 3,
+      "model": "blast_tophit",
+      "n_train": 2879,
+      "n_test": 559,
+      "macro_f1": 0.8252,
+      "accuracy": 0.8497,
+      "no_hit_rate": 0.1843,
+      "median_pident": 38.4,
+      "per_class": {
+        "1": {
+          "precision": 0.7926,
+          "recall": 0.9894,
+          "f1": 0.8801,
+          "support": 282
+        },
+        "2": {
+          "precision": 0.9524,
+          "recall": 0.733,
+          "f1": 0.8284,
+          "support": 191
+        },
+        "3": {
+          "precision": 0.9333,
+          "recall": 0.6512,
+          "f1": 0.7671,
+          "support": 86
+        }
+      },
+      "confusion_matrix": [
+        [
+          279,
+          3,
+          0
+        ],
+        [
+          47,
+          140,
+          4
+        ],
+        [
+          26,
+          4,
+          56
+        ]
+      ],
+      "fit_seconds": 8.8
+    },
+    {
+      "arm": "protein",
+      "scheme": "scaffold",
+      "seed": 4,
+      "model": "blast_tophit",
+      "n_train": 2789,
+      "n_test": 649,
+      "macro_f1": 0.8047,
+      "accuracy": 0.832,
+      "no_hit_rate": 0.2296,
+      "median_pident": 36.9,
+      "per_class": {
+        "1": {
+          "precision": 0.7705,
+          "recall": 0.991,
+          "f1": 0.8669,
+          "support": 332
+        },
+        "2": {
+          "precision": 0.9419,
+          "recall": 0.6952,
+          "f1": 0.8,
+          "support": 210
+        },
+        "3": {
+          "precision": 0.9701,
+          "recall": 0.6075,
+          "f1": 0.7471,
+          "support": 107
+        }
+      },
+      "confusion_matrix": [
+        [
+          329,
+          3,
+          0
+        ],
+        [
+          62,
+          146,
+          2
+        ],
+        [
+          36,
+          6,
+          65
+        ]
+      ],
+      "fit_seconds": 10.2
+    },
+    {
+      "arm": "protein",
+      "scheme": "reaction40",
+      "seed": 0,
+      "model": "blast_tophit",
+      "n_train": 2599,
+      "n_test": 839,
+      "macro_f1": 0.6735,
+      "accuracy": 0.7163,
+      "no_hit_rate": 0.3278,
+      "median_pident": 34.6,
+      "per_class": {
+        "1": {
+          "precision": 0.6474,
+          "recall": 0.9704,
+          "f1": 0.7767,
+          "support": 405
+        },
+        "2": {
+          "precision": 0.8854,
+          "recall": 0.4894,
+          "f1": 0.6304,
+          "support": 284
+        },
+        "3": {
+          "precision": 0.92,
+          "recall": 0.46,
+          "f1": 0.6133,
+          "support": 150
+        }
+      },
+      "confusion_matrix": [
+        [
+          393,
+          8,
+          4
+        ],
+        [
+          143,
+          139,
+          2
+        ],
+        [
+          71,
+          10,
+          69
+        ]
+      ],
+      "fit_seconds": 9.6
+    },
+    {
+      "arm": "protein",
+      "scheme": "reaction40",
+      "seed": 1,
+      "model": "blast_tophit",
+      "n_train": 2924,
+      "n_test": 514,
+      "macro_f1": 0.7506,
+      "accuracy": 0.8502,
+      "no_hit_rate": 0.1829,
+      "median_pident": 36.4,
+      "per_class": {
+        "1": {
+          "precision": 0.8658,
+          "recall": 0.9792,
+          "f1": 0.919,
+          "support": 336
+        },
+        "2": {
+          "precision": 0.8085,
+          "recall": 0.7103,
+          "f1": 0.7562,
+          "support": 107
+        },
+        "3": {
+          "precision": 0.8,
+          "recall": 0.4507,
+          "f1": 0.5766,
+          "support": 71
+        }
+      },
+      "confusion_matrix": [
+        [
+          329,
+          2,
+          5
+        ],
+        [
+          28,
+          76,
+          3
+        ],
+        [
+          23,
+          16,
+          32
+        ]
+      ],
+      "fit_seconds": 166.3
+    },
+    {
+      "arm": "protein",
+      "scheme": "reaction40",
+      "seed": 2,
+      "model": "blast_tophit",
+      "n_train": 2602,
+      "n_test": 836,
+      "macro_f1": 0.73,
+      "accuracy": 0.7392,
+      "no_hit_rate": 0.2632,
+      "median_pident": 35.7,
+      "per_class": {
+        "1": {
+          "precision": 0.559,
+          "recall": 0.9922,
+          "f1": 0.7151,
+          "support": 258
+        },
+        "2": {
+          "precision": 0.9928,
+          "recall": 0.6404,
+          "f1": 0.7786,
+          "support": 431
+        },
+        "3": {
+          "precision": 0.86,
+          "recall": 0.585,
+          "f1": 0.6964,
+          "support": 147
+        }
+      },
+      "confusion_matrix": [
+        [
+          256,
+          1,
+          1
+        ],
+        [
+          142,
+          276,
+          13
+        ],
+        [
+          60,
+          1,
+          86
+        ]
+      ],
+      "fit_seconds": 10.7
+    },
+    {
+      "arm": "protein",
+      "scheme": "reaction40",
+      "seed": 3,
+      "model": "blast_tophit",
+      "n_train": 2712,
+      "n_test": 726,
+      "macro_f1": 0.6385,
+      "accuracy": 0.6749,
+      "no_hit_rate": 0.3609,
+      "median_pident": 36.1,
+      "per_class": {
+        "1": {
+          "precision": 0.5832,
+          "recall": 0.9839,
+          "f1": 0.7323,
+          "support": 310
+        },
+        "2": {
+          "precision": 0.918,
+          "recall": 0.487,
+          "f1": 0.6364,
+          "support": 230
+        },
+        "3": {
+          "precision": 0.9012,
+          "recall": 0.3925,
+          "f1": 0.5468,
+          "support": 186
+        }
+      },
+      "confusion_matrix": [
+        [
+          305,
+          1,
+          4
+        ],
+        [
+          114,
+          112,
+          4
+        ],
+        [
+          104,
+          9,
+          73
+        ]
+      ],
+      "fit_seconds": 9.8
+    },
+    {
+      "arm": "protein",
+      "scheme": "reaction40",
+      "seed": 4,
+      "model": "blast_tophit",
+      "n_train": 2842,
+      "n_test": 596,
+      "macro_f1": 0.7867,
+      "accuracy": 0.802,
+      "no_hit_rate": 0.2064,
+      "median_pident": 34.2,
+      "per_class": {
+        "1": {
+          "precision": 0.7378,
+          "recall": 0.9663,
+          "f1": 0.8367,
+          "support": 297
+        },
+        "2": {
+          "precision": 0.9339,
+          "recall": 0.6011,
+          "f1": 0.7314,
+          "support": 188
+        },
+        "3": {
+          "precision": 0.907,
+          "recall": 0.7027,
+          "f1": 0.7919,
+          "support": 111
+        }
+      },
+      "confusion_matrix": [
+        [
+          287,
+          4,
+          6
+        ],
+        [
+          73,
+          113,
+          2
+        ],
+        [
+          29,
+          4,
+          78
+        ]
+      ],
+      "fit_seconds": 9.1
+    },
+    {
+      "arm": "protein",
+      "scheme": "reaction60",
+      "seed": 0,
+      "model": "blast_tophit",
+      "n_train": 2823,
+      "n_test": 615,
+      "macro_f1": 0.7896,
+      "accuracy": 0.8033,
+      "no_hit_rate": 0.2195,
+      "median_pident": 36.4,
+      "per_class": {
+        "1": {
+          "precision": 0.7376,
+          "recall": 0.9803,
+          "f1": 0.8418,
+          "support": 304
+        },
+        "2": {
+          "precision": 0.9241,
+          "recall": 0.6063,
+          "f1": 0.7322,
+          "support": 221
+        },
+        "3": {
+          "precision": 0.9394,
+          "recall": 0.6889,
+          "f1": 0.7949,
+          "support": 90
+        }
+      },
+      "confusion_matrix": [
+        [
+          298,
+          3,
+          3
+        ],
+        [
+          86,
+          134,
+          1
+        ],
+        [
+          20,
+          8,
+          62
+        ]
+      ],
+      "fit_seconds": 11.2
+    },
+    {
+      "arm": "protein",
+      "scheme": "reaction60",
+      "seed": 1,
+      "model": "blast_tophit",
+      "n_train": 2675,
+      "n_test": 763,
+      "macro_f1": 0.7777,
+      "accuracy": 0.7942,
+      "no_hit_rate": 0.2333,
+      "median_pident": 36.6,
+      "per_class": {
+        "1": {
+          "precision": 0.7,
+          "recall": 0.9699,
+          "f1": 0.8131,
+          "support": 332
+        },
+        "2": {
+          "precision": 0.9459,
+          "recall": 0.6796,
+          "f1": 0.791,
+          "support": 309
+        },
+        "3": {
+          "precision": 0.9136,
+          "recall": 0.6066,
+          "f1": 0.7291,
+          "support": 122
+        }
+      },
+      "confusion_matrix": [
+        [
+          322,
+          9,
+          1
+        ],
+        [
+          93,
+          210,
+          6
+        ],
+        [
+          45,
+          3,
+          74
+        ]
+      ],
+      "fit_seconds": 12.5
+    },
+    {
+      "arm": "protein",
+      "scheme": "reaction60",
+      "seed": 2,
+      "model": "blast_tophit",
+      "n_train": 2893,
+      "n_test": 545,
+      "macro_f1": 0.8104,
+      "accuracy": 0.8624,
+      "no_hit_rate": 0.1615,
+      "median_pident": 37.1,
+      "per_class": {
+        "1": {
+          "precision": 0.8457,
+          "recall": 0.9594,
+          "f1": 0.899,
+          "support": 320
+        },
+        "2": {
+          "precision": 0.8955,
+          "recall": 0.8276,
+          "f1": 0.8602,
+          "support": 145
+        },
+        "3": {
+          "precision": 0.8958,
+          "recall": 0.5375,
+          "f1": 0.6719,
+          "support": 80
+        }
+      },
+      "confusion_matrix": [
+        [
+          307,
+          9,
+          4
+        ],
+        [
+          24,
+          120,
+          1
+        ],
+        [
+          32,
+          5,
+          43
+        ]
+      ],
+      "fit_seconds": 8.9
+    },
+    {
+      "arm": "protein",
+      "scheme": "reaction60",
+      "seed": 3,
+      "model": "blast_tophit",
+      "n_train": 2764,
+      "n_test": 674,
+      "macro_f1": 0.7948,
+      "accuracy": 0.8071,
+      "no_hit_rate": 0.2122,
+      "median_pident": 38.9,
+      "per_class": {
+        "1": {
+          "precision": 0.7307,
+          "recall": 0.972,
+          "f1": 0.8342,
+          "support": 321
+        },
+        "2": {
+          "precision": 0.925,
+          "recall": 0.6578,
+          "f1": 0.7688,
+          "support": 225
+        },
+        "3": {
+          "precision": 0.9655,
+          "recall": 0.6562,
+          "f1": 0.7814,
+          "support": 128
+        }
+      },
+      "confusion_matrix": [
+        [
+          312,
+          6,
+          3
+        ],
+        [
+          77,
+          148,
+          0
+        ],
+        [
+          38,
+          6,
+          84
+        ]
+      ],
+      "fit_seconds": 10.2
+    },
+    {
+      "arm": "protein",
+      "scheme": "reaction60",
+      "seed": 4,
+      "model": "blast_tophit",
+      "n_train": 2802,
+      "n_test": 636,
+      "macro_f1": 0.746,
+      "accuracy": 0.7862,
+      "no_hit_rate": 0.2579,
+      "median_pident": 36.9,
+      "per_class": {
+        "1": {
+          "precision": 0.7222,
+          "recall": 0.9842,
+          "f1": 0.8331,
+          "support": 317
+        },
+        "2": {
+          "precision": 0.9485,
+          "recall": 0.6293,
+          "f1": 0.7566,
+          "support": 205
+        },
+        "3": {
+          "precision": 0.8676,
+          "recall": 0.5175,
+          "f1": 0.6484,
+          "support": 114
+        }
+      },
+      "confusion_matrix": [
+        [
+          312,
+          3,
+          2
+        ],
+        [
+          69,
+          129,
+          7
+        ],
+        [
+          51,
+          4,
+          59
+        ]
+      ],
+      "fit_seconds": 9.6
+    }
+  ]
+}

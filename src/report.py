@@ -34,8 +34,10 @@ SURFACE = "#ffffff"
 TEXT_PRIMARY = "#191919"
 TEXT_SECONDARY = "#666666"
 GRID = "#e8e8e8"
-# Categorical slots 1-4 (blue, orange, aqua, yellow), in the documented order.
-SERIES = ("#257de0", "#f47230", "#00b894", "#f2a600")
+# Categorical slots 1-5 (blue, orange, aqua, yellow, magenta), in the
+# documented order; slot 5 is the BLAST baseline, the four arms take 1-4.
+SERIES = ("#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac")
+BASELINE_COLOUR = SERIES[4]
 # Sequential blue ramp, steps 100 -> 700, for magnitude (confusion cells).
 BLUE_RAMP = ["#cce3fd", "#b6d5f8", "#9dc8f7", "#84b9f3", "#6aabf1", "#519ced",
              "#338ced", "#257de0", "#2370cd", "#1b64be", "#1757ac", "#0f4a96",
@@ -59,9 +61,14 @@ CLASS_LABELS = {"1": "EC 1\noxidoreductase", "2": "EC 2\ntransferase",
                 "3": "EC 3\nhydrolase"}
 
 
-def load(path: Path) -> tuple[pd.DataFrame, list[str], list[dict]]:
+def load(path: Path, extra: Path | None = None) -> tuple[pd.DataFrame, list[str], list[dict]]:
     blob = json.loads(path.read_text())
     records = blob["results"]
+    # The BLAST baseline is produced by a separate script (it needs raw
+    # sequences, not feature matrices) but shares the record schema.
+    if extra is not None and extra.exists():
+        records = records + json.loads(extra.read_text())["results"]
+        print(f"merged BLAST baseline from {extra}")
     flat = pd.DataFrame([
         {k: r[k] for k in ("arm", "scheme", "seed", "model",
                            "macro_f1", "accuracy", "n_test")}
@@ -111,7 +118,8 @@ def per_class_table(records: list[dict], classes: list[str], model: str) -> pd.D
 
 
 def plot_macro_f1(mean: pd.DataFrame, std: pd.DataFrame, floor: float,
-                  dest: Path, model: str) -> None:
+                  dest: Path, model: str,
+                  blast: tuple[pd.Series, pd.Series] | None = None) -> None:
     """One line per arm across the split schemes, with seed spread as error bars."""
     fig, ax = plt.subplots(figsize=(9.2, 5.2), facecolor=SURFACE)
     ax.set_facecolor(SURFACE)
@@ -127,6 +135,19 @@ def plot_macro_f1(mean: pd.DataFrame, std: pd.DataFrame, floor: float,
                     markeredgewidth=2, capsize=3, elinewidth=1.5,
                     label=ARM_LABELS[arm], zorder=3)
         ends.append([float(y[-1]), ARM_LABELS[arm]])
+
+    if blast is not None:
+        b_mean, b_std = blast
+        b_mean = b_mean.reindex(mean.columns)
+        b_std = b_std.reindex(mean.columns)
+        # Dashed, because this is a baseline rather than a feature arm.
+        ax.errorbar(x, b_mean.to_numpy(dtype=float),
+                    yerr=b_std.to_numpy(dtype=float),
+                    color=BASELINE_COLOUR,
+                    linewidth=2, linestyle=(0, (5, 2)), marker="s", markersize=8,
+                    markeredgecolor=SURFACE, markeredgewidth=2, capsize=3,
+                    elinewidth=1.5, label="BLAST top-hit (sequence)", zorder=4)
+        ends.append([float(b_mean.iloc[-1]), "BLAST top-hit"])
 
     # Direct labels at the right end: four slots include hues below 3:1 on a
     # light surface, so identity must not rest on colour alone. Nudge labels
@@ -226,25 +247,39 @@ def plot_confusion(records: list[dict], classes: list[str], arm: str,
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--metrics", type=Path, default=Path("results/metrics.json"))
+    p.add_argument("--blast-metrics", type=Path,
+                   default=Path("results/metrics_blast.json"),
+                   help="merged in if present")
     p.add_argument("--outdir", type=Path, default=Path("results"))
     p.add_argument("--model", default="randomforest",
                    help="model used for figures and the headline table")
     a = p.parse_args()
 
-    flat, classes, records = load(a.metrics)
+    flat, classes, records = load(a.metrics, a.blast_metrics)
     a.outdir.mkdir(parents=True, exist_ok=True)
     print(f"{len(records)} fits | models {sorted(set(flat.model))}")
 
     floor = float(flat[flat.model == "dummy"].macro_f1.mean())
     mean, std = macro_f1_table(flat, a.model)
 
+    blast = None
+    has_blast = "blast_tophit" in set(flat.model)
+    if has_blast:
+        b = flat[flat.model == "blast_tophit"]
+        blast = (b.groupby("scheme").macro_f1.mean(),
+                 b.groupby("scheme").macro_f1.std())
+
     # --- figures ---
     fig_path = a.outdir / "macro_f1_by_split.png"
-    plot_macro_f1(mean, std, floor, fig_path, a.model)
+    plot_macro_f1(mean, std, floor, fig_path, a.model, blast)
     print(f"wrote   {fig_path}")
     for arm in mean.index:
         dest = a.outdir / f"confusion_{arm}.png"
         plot_confusion(records, classes, arm, a.model, dest)
+        print(f"wrote   {dest}")
+    if has_blast:
+        dest = a.outdir / "confusion_blast_tophit.png"
+        plot_confusion(records, classes, "protein", "blast_tophit", dest)
         print(f"wrote   {dest}")
 
     # --- tables ---
@@ -264,6 +299,30 @@ def main() -> None:
             continue
         m, s = macro_f1_table(flat, model)
         lines += [f"## {model}", "", md_table(m, s), ""]
+
+    if has_blast:
+        b = flat[flat.model == "blast_tophit"]
+        extra = pd.DataFrame([
+            {"scheme": r["scheme"], "no_hit_rate": r["no_hit_rate"],
+             "median_pident": r["median_pident"]}
+            for r in records if r["model"] == "blast_tophit"
+        ])
+        lines += ["## BLAST top-hit baseline", "",
+                  "Nearest-neighbour: each test protein takes the class of its "
+                  "best BLAST hit against a database built from training rows "
+                  "only. Queries with no hit fall back to the most frequent "
+                  "training class.", "",
+                  "| scheme | macro-F1 | no-hit rate | median identity of top hit |",
+                  "|---|---|---|---|"]
+        gm = b.groupby("scheme").macro_f1.agg(["mean", "std"])
+        ge = extra.groupby("scheme")[["no_hit_rate", "median_pident"]].mean()
+        for scheme in [s for s in SCHEME_LABELS if s in gm.index]:
+            lines.append(
+                f"| {SCHEME_LABELS[scheme].replace(chr(10), ' ')} "
+                f"| {gm.loc[scheme, 'mean']:.3f} ±{gm.loc[scheme, 'std']:.3f} "
+                f"| {ge.loc[scheme, 'no_hit_rate']:.1%} "
+                f"| {ge.loc[scheme, 'median_pident']:.0f}% |")
+        lines.append("")
 
     lines += ["## Degradation from the random split", "",
               f"Change in macro-F1 relative to the random split ({a.model}). "
