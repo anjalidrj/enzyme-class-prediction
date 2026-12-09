@@ -12,6 +12,10 @@ genuinely unfamiliar, and the size of that gap differs by feature type.
 This predicts 3 broad classes. It does **not** predict enzyme function, EC
 subclass, or substrate specificity.
 
+*New to machine learning? Start with
+[README_FOR_BIOLOGISTS.md](README_FOR_BIOLOGISTS.md), which covers the same
+project without assuming any ML background.*
+
 ## Result
 
 Macro-F1, RandomForest, mean of 5 seeds. Dummy baseline 0.21–0.22.
