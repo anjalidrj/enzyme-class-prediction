@@ -76,8 +76,9 @@ whether the fancy approach beats the obvious one.
 
 Everything is scored with **macro-F1**, a number from 0 to 1.
 
-- **0.22** is what you get by always guessing the commonest class. This is the
-  floor. Anything near it has learned nothing.
+- **About 0.22** is what you get by always guessing the commonest class (it
+  varies a little with the split, 0.16 to 0.26). This is the floor. Anything
+  near it has learned nothing.
 - **1.0** is perfect.
 
 "Macro" means the three EC classes count equally, even though hydrolases are
