@@ -129,8 +129,12 @@ absence of shared ancestry.)
 
 ### The reaction description held up
 
-It barely moved: 0.98 → 0.97, even under the strictest test we could build,
-where test reactions had to be chemically different from anything in training.
+It barely moved: 0.98 → 0.97, even under the strictest test we could build.
+
+How strict is worth spelling out. Under the easy random test, **41% of test
+reactions had an exactly matching transformation sitting in the training set** —
+the model had quite literally seen that chemistry before. Under the strict test,
+none did. The score was the same either way.
 
 But this is **less impressive than it sounds**, and the honest reading matters
 here. EC class is largely *defined* by reaction type. A hydrolase splits a bond

@@ -57,24 +57,47 @@ comparison would need features that preserve order — profiles, k-mer
 embeddings, or a pretrained protein language model — all deliberately out of
 scope here.
 
-**3. Reaction features do survive it.** Arm B holds 0.975 → 0.967 even when test
-reactions share under 40% of their changed substructures with anything in
-training. The drops are within the seed-to-seed spread (±0.011).
+**3. Reaction features do survive it.** Arm B holds 0.975 → 0.967 under
+transformation clustering, a drop within the seed-to-seed spread (±0.011).
+
+How much harder that split actually is, measured as the similarity between each
+test reaction and its *nearest* training reaction:
+
+| split | median nearest | identical transformation in training |
+|---|---|---|
+| random | 0.80 | **41.4%** |
+| scaffold clustered | 0.52 | 20.5% |
+| reaction T=0.4 | 0.38 | **0.0%** |
+
+So the random split hands the model an exactly matching transformation for 41%
+of its test set, and the transformation-clustered split hands it none. Arm B
+scores the same either way.
+
+(Butina assigns each reaction to a cluster centroid, which does not guarantee
+pairwise separation: 37% of test reactions still have *some* training reaction
+at ≥0.4 similarity, though only 3.3% above 0.8. The split removes near-duplicate
+chemistry, not all similarity.)
 
 The honest reading is that this is *not* mainly a sign of a strong model. EC
-class is substantially a **definition** of reaction type — a hydrolase adds the
-atoms of water across a bond, a transferase moves an intact group — and the
-difference fingerprint sees that transformation directly. Supporting evidence:
-clustering reactions by transformation similarity puts 62–87% of rows into
-single-class groups, versus 39% for substrate-scaffold groups. The label is
-close to a function of the feature, which is why the task is nearly saturated
-from the reaction side.
+class is substantially a **definition** of reaction type — a hydrolase cleaves a
+bond by adding the elements of water across it, a transferase moves a group from
+a donor to an acceptor — and the difference fingerprint sees that transformation
+directly. Supporting evidence: clustering reactions by transformation similarity
+puts 62–87% of rows into single-class groups, versus 39% for substrate-scaffold
+groups. The label is close to a function of the feature, which is why the task
+is nearly saturated from the reaction side.
 
 **4. Part of that robustness is cofactor identity.** Stripping cofactors
 (arm B′) costs little on the random split (0.975 → 0.911) but much more on the
-transformation-clustered splits (0.967 → 0.827). So arm B partly recognises
-NAD(P)H, ATP and CoA as class markers; once those are gone, performance becomes
+transformation-clustered splits (0.967 → 0.827). The inference is that arm B
+partly recognises cofactors as class markers, and once they are gone it becomes
 sensitive to whether the specific transformation was seen in training.
+
+Cofactors do carry that much signal: a coenzyme A-like thioester appears in
+16.0% of EC 2 reactions against 5.3% of EC 1 ones, and 69% of EC 1 reactions
+use NAD(P), FAD or FMN. The error analysis shows the model acting on exactly
+this — its single largest confusion is nine CoA-bearing desaturases called
+transferases.
 
 Per-class metrics, degradation deltas and confusion matrices:
 [results/report.md](results/report.md). Written analysis of *how* each approach
