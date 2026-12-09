@@ -73,7 +73,10 @@ NAD(P)H, ATP and CoA as class markers; once those are gone, performance becomes
 sensitive to whether the specific transformation was seen in training.
 
 Per-class metrics, degradation deltas and confusion matrices:
-[results/report.md](results/report.md).
+[results/report.md](results/report.md). Written analysis of *how* each approach
+fails, by EC subclass: [ERROR_ANALYSIS.md](ERROR_ANALYSIS.md) — including the
+finding that BLAST is 86–100% accurate whenever it finds any hit at all, so its
+weakness is coverage rather than accuracy.
 
 ## Dataset
 

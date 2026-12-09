@@ -82,6 +82,11 @@ def main() -> None:
     p.add_argument("--dataset", type=Path, default=Path("data/processed/dataset.tsv"))
     p.add_argument("--splits", type=Path, default=Path("data/processed/splits.tsv"))
     p.add_argument("--out", type=Path, default=Path("results/metrics_blast.json"))
+    p.add_argument("--predictions", type=Path,
+                   default=Path("results/predictions_blast.tsv"),
+                   help="per-row predictions for this seed, for error analysis")
+    p.add_argument("--pred-seed", type=int, default=0)
+    p.add_argument("--schemes", nargs="+", default=list(SCHEMES))
     p.add_argument("--evalue", type=float, default=1e-3)
     p.add_argument("--threads", type=int, default=4)
     p.add_argument("--seeds", type=int, default=5)
@@ -101,9 +106,10 @@ def main() -> None:
     y = df["ec_class"].to_numpy(dtype=int)
     classes = sorted(set(y))
     records = []
+    pred_rows: list[dict] = []
     t_start = time.time()
 
-    for scheme in SCHEMES:
+    for scheme in a.schemes:
         for seed in range(a.seeds):
             column = f"{scheme}_s{seed}"
             if column not in splits.columns:
@@ -159,6 +165,18 @@ def main() -> None:
                     y_te, y_pred, labels=classes).tolist(),
                 "fit_seconds": round(time.time() - t0, 1),
             })
+            if seed == a.pred_seed:
+                pred_rows += [
+                    {"arm": "protein", "scheme": scheme, "seed": seed,
+                     "model": "blast_tophit", "row": int(i),
+                     "master_id": df["MASTER_ID"].iat[i],
+                     "accession": df["accession"].iat[i],
+                     "y_true": int(y[i]), "y_pred": int(pred),
+                     "top_hit_pident": hit_pident.get(i),
+                     "had_hit": i in hit_class}
+                    for i, pred in zip(test_idx, y_pred)
+                ]
+
             identity = f"{np.median(pidents):.0f}%" if pidents else "n/a"
             print(f"  {scheme:11} s{seed} macro-F1 {macro:.3f}  "
                   f"no-hit {n_nohit / len(test_idx):>5.1%}  "
@@ -170,6 +188,10 @@ def main() -> None:
          "n_rows": int(len(y)), "results": records}, indent=2))
     print(f"\nwrote   {a.out}  ({len(records)} splits, "
           f"{time.time() - t_start:.0f}s)")
+    if pred_rows:
+        pd.DataFrame(pred_rows).to_csv(a.predictions, sep="\t", index=False)
+        print(f"wrote   {a.predictions}  ({len(pred_rows)} rows, "
+              f"seed {a.pred_seed} only)")
 
     summary = pd.DataFrame([
         {k: r[k] for k in ("scheme", "seed", "macro_f1", "no_hit_rate",
