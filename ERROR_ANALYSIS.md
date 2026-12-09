@@ -23,11 +23,11 @@ breakdown shows that is not a uniform decline. Error rate by EC subclass
 | 3.6 | acting on acid anhydrides (ATPases, GTPases) | 13 | 13 | **100%** |
 | 3.5 | acting on C–N bonds other than peptide | 34 | 32 | 94% |
 | 3.1 | ester hydrolases | 26 | 23 | 88% |
-| 2.7 | transferring phosphorus groups (kinases) | 49 | 26 | 53% |
+| 2.7 | transferring phosphorus-containing groups (kinases, nucleotidyltransferases) | 49 | 26 | 53% |
 | 2.4 | glycosyltransferases | 43 | 22 | 51% |
 | 2.5 | transferring alkyl/aryl groups | 37 | 16 | 43% |
 | 2.1 | transferring one-carbon groups | 48 | 19 | 40% |
-| 1.3 | acting on CH–CH donors | 33 | 13 | 39% |
+| 1.3 | acting on the CH–CH group of donors | 33 | 13 | 39% |
 
 **Every hydrolase subclass is at or near total failure.** EC 3 recall is 5%
 overall. The dominant error directions are `1.14 → EC 2` (32 rows),
@@ -48,22 +48,40 @@ Under the strictest split (transformation-clustered, Tanimoto 0.4) arm B makes
 |---|---|---|---|
 | 2.5 transferring alkyl/aryl groups | 19 | 3 | 16% |
 | 2.6 transferring nitrogenous groups | 16 | 2 | 13% |
-| 1.3 acting on CH–CH donors | 33 | 3 | 9% |
-| 1.14 incorporating molecular oxygen | 116 | 9 | 8% |
+| 1.3 acting on the CH–CH group of donors | 33 | 3 | 9% |
+| 1.14 acting on paired donors, incorporating or reducing O₂ | 116 | 9 | 8% |
 
-The single largest error direction is **`1.14 → EC 2`, 9 of the 30 errors**.
+The single largest error direction is **`1.14 → EC 2`, 9 of the 30 errors**, and
+those 9 turn out to be one coherent group.
 
-*Interpretation, not measurement:* EC 1.14 enzymes (monooxygenases) insert an
-oxygen atom into the substrate. Structurally that is an atom being added to a
-molecule — which is what a transferase does. Likewise the `2.6 → EC 1`
-confusions are aminotransferases, where the net change swaps a carbonyl for an
-amine, and a C=O → C–NH₂ change looks like a reduction. In both cases the
-chemistry genuinely is ambiguous when you look only at which substructures
-changed, which is all the difference fingerprint encodes.
+**All nine are EC 1.14.19 — acyl-CoA and acyl-lipid desaturases.** They are not
+oxygen-inserting enzymes: a desaturase removes two hydrogens to form a C=C
+double bond and reduces O₂ to two molecules of water. Of the 15 EC 1.14.19
+rows in this test set, 9 are misclassified, an error rate of 60% against arm B's
+overall 3.6%.
 
-A supporting measurement: arm B's errors sit on reactions with **fewer changed
-fingerprint bits** — median 20 for errors against 31 for correct predictions. It
-fails where there is less chemical evidence to read.
+Two measured facts explain it:
+
+- **All nine substrates carry a coenzyme A thioester.** A CoA-like group appears
+  in 16.0% of EC 2 reactions but only 5.3% of EC 1 ones, so its presence points
+  three times more strongly to transferase than to oxidoreductase.
+- **The actual chemistry is minimal.** These nine have a median of 17 changed
+  fingerprint bits, against 31 for arm B's correct predictions. Removing two
+  hydrogens from a long fatty acyl chain barely alters the molecule.
+
+*Interpretation:* the model is shown a large molecule whose most conspicuous
+feature is a transferase-associated carrier group, plus a very small change
+buried in a C18 chain. It weighs the carrier over the chemistry. That is a real
+limitation of a whole-molecule fingerprint — the informative part of the
+reaction is a tiny fraction of what the fingerprint encodes.
+
+The remaining error directions are each 1–3 rows (`1.3 → EC 2`, `2.5 → EC 1`,
+`1.21 → EC 2`, `2.6 → EC 1`, `3.1 → EC 2`, and a long tail of singletons). Those
+counts are too small to support any mechanism, and no story is offered for them.
+
+Across all 30 errors the same pattern holds: median 20 changed bits against 31
+for correct predictions. Arm B fails where there is least chemical evidence to
+read.
 
 ## 3. BLAST's weakness is coverage, not accuracy
 
@@ -120,12 +138,13 @@ just not enough of them to move a macro-average.
 
 Across both splits, **1.3–2.4% of test rows are missed by every approach
 tried**. Some of this is presumably genuine ambiguity: 19 of 1,784 protein
-clusters contain enzymes from more than one EC class, meaning homologous
-proteins that diverged in function, and those cannot be separated by sequence at
-all. Similarly, 225 of 1,132 scaffold groups span multiple classes.
+clusters contain enzymes from more than one EC class — sequences similar enough
+to cluster together, most likely homologues that have diverged in function,
+which no sequence-only method can separate. Similarly, 225 of 1,132 scaffold
+groups span multiple classes.
 
-That sets a rough ceiling of about 98% accuracy for any method using only these
-inputs — which arm B (96.4% on the hardest split) is already close to.
+That suggests a rough ceiling near 98% accuracy for the methods tried here
+(another method might recover some of these rows) — which arm B (96.4% on the hardest split) is already close to.
 
 ## 6. What this changes about the conclusions
 

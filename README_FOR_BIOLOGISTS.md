@@ -142,13 +142,21 @@ So the right conclusion is not "this model is excellent". It is **"this task is
 nearly trivial from the reaction side"** — which is itself worth knowing, and
 stops anyone overselling the result.
 
-Where it does fail is revealing. Its most common mistake is calling oxygenases
-(EC 1.14) transferases — those enzymes incorporate oxygen from O₂ into the
-substrate, so a new chemical group appears on the product, which is also what
-happens when a transferase moves a group onto a molecule. Looking only at which
-groups appeared and disappeared, the two are hard to tell apart. It fails on
-chemistry that is genuinely ambiguous *given what it can see*, which is what
-honest failure looks like.
+Where it does fail is revealing. Its single commonest mistake — 9 of only 30
+errors — is calling **fatty-acid desaturases** (EC 1.14.19) transferases. Those
+enzymes remove two hydrogens from a fatty acyl chain to create a double bond,
+reducing O₂ to water in the process.
+
+Two things trip it up, and both are measurable. Every one of those substrates
+carries a **coenzyme A** group, which appears in 16% of transferase reactions
+but only 5% of oxidoreductase ones — so CoA is a strong hint towards
+"transferase". Meanwhile the real chemical change, losing two hydrogens from a
+long chain, is tiny: these reactions change about half as much of the molecule
+as the ones the model gets right.
+
+So it sees a big molecule wearing a transferase's badge, and a change almost too
+small to notice. That is an honest failure — the informative part of the
+reaction is a very small fraction of what the method looks at.
 
 ### BLAST beat the machine learning
 
