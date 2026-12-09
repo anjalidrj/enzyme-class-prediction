@@ -31,7 +31,9 @@ per-scheme mean (0.16–0.26 across individual splits).
 
 ![macro-F1 by arm and split scheme](results/macro_f1_by_split.png)
 
-Four findings:
+Four findings. Every number below is measured and reproducible from
+`results/`; paragraphs marked ***Interpretation*** are arguments about what
+those numbers mean, and are open to disagreement.
 
 **1. Sequence composition features do not survive the removal of homology.**
 Arm A falls 0.590 → 0.397 when proteins above 30% sequence identity are forced
@@ -46,17 +48,17 @@ database of training sequences only — scores 0.750 under protein clustering,
 against arm A's 0.397. It does this while falling back to the majority class
 for a quarter of queries that have no hit at all.
 
-The reason is that amino-acid and dipeptide composition discard residue
-*order*, keeping only a global summary, whereas alignment compares actual
-positions and still detects homology below the clustering threshold: the median
-top-hit identity under protein clustering is 29%, right at the 30% cutoff, and
-that is enough. Clustering removes *close* relatives, not *detectable* ones.
+The measured context: median top-hit identity under protein clustering is 29%,
+right at the 30% cutoff, so clustering removed *close* relatives but left
+*detectable* ones.
 
-So the honest conclusion is that **arm A is a weak model of a tractable
-problem**, not evidence that sequence cannot predict EC class. A fair ML
-comparison would need features that preserve order — profiles, k-mer
-embeddings, or a pretrained protein language model — all deliberately out of
-scope here.
+***Interpretation.*** The gap is a representation problem. Amino-acid and
+dipeptide composition discard residue *order* and keep only a global summary,
+whereas alignment compares actual positions. On that reading **arm A is a weak
+model of a tractable problem**, not evidence that sequence cannot predict EC
+class, and a fair ML comparison would need order-preserving features — profiles,
+k-mer embeddings, or a pretrained protein language model — all deliberately out
+of scope here.
 
 **3. Reaction features do survive it.** Arm B holds 0.975 → 0.967 under
 transformation clustering, a drop within the seed-to-seed spread (±0.011).
@@ -79,26 +81,34 @@ pairwise separation: 37% of test reactions still have *some* training reaction
 at ≥0.4 similarity, though only 3.3% above 0.8. The split removes near-duplicate
 chemistry, not all similarity.)
 
-The honest reading is that this is *not* mainly a sign of a strong model. EC
-class is substantially a **definition** of reaction type — a hydrolase cleaves a
-bond by adding the elements of water across it, a transferase moves a group from
-a donor to an acceptor — and the difference fingerprint sees that transformation
-directly. Supporting evidence: clustering reactions by transformation similarity
-puts 62–87% of rows into single-class groups, versus 39% for substrate-scaffold
-groups. The label is close to a function of the feature, which is why the task
-is nearly saturated from the reaction side.
+Supporting measurement: clustering reactions by transformation similarity puts
+62–87% of rows into single-class groups, against 39% for substrate-scaffold
+groups.
+
+***Interpretation.*** This is *not* mainly a sign of a strong model. EC class is
+substantially a **definition** of reaction type — a hydrolase cleaves a bond by
+adding the elements of water across it, a transferase moves a group from a donor
+to an acceptor — and the difference fingerprint sees that transformation
+directly. On that reading the label is close to a function of the feature, so
+the task is nearly saturated from the reaction side, and the right claim is
+"this task is easy from reaction structure" rather than "this model is good".
 
 **4. Part of that robustness is cofactor identity.** Stripping cofactors
 (arm B′) costs little on the random split (0.975 → 0.911) but much more on the
-transformation-clustered splits (0.967 → 0.827). The inference is that arm B
-partly recognises cofactors as class markers, and once they are gone it becomes
-sensitive to whether the specific transformation was seen in training.
+transformation-clustered splits (0.967 → 0.827).
 
-Cofactors do carry that much signal: a coenzyme A-like thioester appears in
-16.0% of EC 2 reactions against 5.3% of EC 1 ones, and 69% of EC 1 reactions
-use NAD(P), FAD or FMN. The error analysis shows the model acting on exactly
-this — its single largest confusion is nine CoA-bearing desaturases called
-transferases.
+Supporting measurements: a coenzyme A-like thioester appears in 16.0% of EC 2
+reactions against 5.3% of EC 1 ones, and 69% of EC 1 reactions use NAD(P), FAD
+or FMN — so cofactor identity does carry class information. Arm B's single
+largest confusion is nine CoA-bearing desaturases called transferases.
+
+***Interpretation.*** Arm B partly uses cofactors as class markers, and once
+they are removed it depends more on having seen the specific transformation
+before. The size of the B′ drop under transformation clustering, and the
+desaturase errors, are consistent with that but do not prove it: an alternative
+reading is that stripping cofactors simply removes a large share of each
+fingerprint (median nonzero features fall from 187 to 94), leaving less signal
+of any kind.
 
 Per-class metrics, degradation deltas and confusion matrices:
 [results/report.md](results/report.md). Written analysis of *how* each approach

@@ -183,6 +183,10 @@ which detect distant relationships BLAST misses — not a cleverer classifier.
 
 ## What the project actually shows
 
+The scores above are measurements, and anyone can reproduce them. The three
+points below are **arguments about what they mean** — well supported, but
+arguments, and a reader is entitled to disagree with them.
+
 1. **How you split your data can matter more than which model you use.** The
    same protein method scores 0.59 or 0.40 depending only on how the test set
    was chosen. Only one of those numbers describes real-world performance.
