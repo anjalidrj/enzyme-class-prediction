@@ -66,10 +66,11 @@ of the reaction, then record what changed — which chemical groups were created
 and which were destroyed. This is the part of the reaction that is the
 enzyme's actual job.
 
-**3. BLAST.** No machine learning at all. BLAST is the standard tool biologists
-already use: it searches for the most similar sequence it has seen before and
-copies that one's answer. Included deliberately, to ask whether the fancy
-approach beats the obvious one.
+**3. BLAST.** No machine learning at all. BLAST is the standard sequence-search
+tool: it aligns a query against a database and returns the closest matches. The
+baseline here simply takes the best match and assigns the query that enzyme's
+EC class — the "copying" is ours, not BLAST's. Included deliberately, to ask
+whether the fancy approach beats the obvious one.
 
 ## Reading the scores
 
@@ -88,11 +89,18 @@ reward that.
 
 Each column is a harder, more honest test than the one before it.
 
-| approach | easy test (random) | hard test (families kept together) |
+| approach | easy test (random) | hard test (relatives kept out) |
 |---|---|---|
 | protein tally | 0.59 | **0.40** |
 | reaction before-and-after | 0.98 | **0.97** |
 | BLAST | 0.85 | **0.75** |
+
+"Relatives kept out" means the appropriate kind of relative for each method:
+for the two sequence-based approaches, related **proteins** are kept out of the
+test set; for the reaction method, chemically **similar reactions** are. Testing
+a reaction method against unseen protein families would not be a hard test of
+it, and vice versa. The full five-scheme table is in
+[README.md](README.md).
 
 Three things to take from this.
 
@@ -106,13 +114,18 @@ And it failed unevenly. It essentially **stopped predicting "hydrolase"
 altogether**, getting only 5% of them right and calling most of them
 oxidoreductases instead.
 
-There is a biological reason. "Hydrolase" means *cuts something using water*,
-and completely unrelated proteins do that — proteases, lipases, nucleases,
-phosphatases. They share a job, not an ancestor. In this dataset the 565
-hydrolases are scattered across 381 unrelated families, the largest containing
-just 12 enzymes. Oxidoreductases, by contrast, often share recognisable
-machinery, and their largest family has 94. There is simply no common "tally"
-for hydrolase to find.
+There is a biological reason. "Hydrolase" means *cuts a bond using water*, and
+very different proteins do that — proteases, lipases, nucleases, phosphatases.
+They share a chemical job rather than a common origin. In this dataset the 565
+hydrolases are spread across 381 different families, the largest containing just
+12 enzymes. Oxidoreductases are more concentrated: their largest family holds
+94, and many share recognisable cofactor-binding machinery — 69% of the EC 1
+reactions here use NAD(P), FAD or FMN. There is simply no common "tally" for hydrolase
+to find.
+
+(Families here are the groups produced by clustering at 30% sequence identity,
+so "different families" means no detectable close relationship — not a proven
+absence of shared ancestry.)
 
 ### The reaction description held up
 
@@ -129,11 +142,13 @@ So the right conclusion is not "this model is excellent". It is **"this task is
 nearly trivial from the reaction side"** — which is itself worth knowing, and
 stops anyone overselling the result.
 
-Where it does fail is revealing. Its most common mistake is calling
-monooxygenases (EC 1) transferases — those enzymes insert an oxygen atom into
-the substrate, and "an atom was added" is exactly what a transferase looks like
-from the outside. It fails on chemistry that is genuinely ambiguous, which is
-what honest failure looks like.
+Where it does fail is revealing. Its most common mistake is calling oxygenases
+(EC 1.14) transferases — those enzymes incorporate oxygen from O₂ into the
+substrate, so a new chemical group appears on the product, which is also what
+happens when a transferase moves a group onto a molecule. Looking only at which
+groups appeared and disappeared, the two are hard to tell apart. It fails on
+chemistry that is genuinely ambiguous *given what it can see*, which is what
+honest failure looks like.
 
 ### BLAST beat the machine learning
 
