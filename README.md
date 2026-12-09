@@ -18,7 +18,8 @@ project without assuming any ML background.*
 
 ## Result
 
-Macro-F1, RandomForest, mean of 5 seeds. Dummy baseline 0.21–0.22.
+Macro-F1, RandomForest, mean of 5 seeds. Dummy baseline 0.21–0.22 as a
+per-scheme mean (0.16–0.26 across individual splits).
 
 | feature arm | random | protein clustered | scaffold clustered | reaction T=0.4 | reaction T=0.6 |
 |---|---|---|---|---|---|
@@ -135,12 +136,13 @@ Filters, in order, with cost:
 | RDKit-parseable | 4,387 |
 | has a reviewed UniProt protein with a usable sequence | 3,438 |
 
-The `*` filter is the expensive one, costing 1,522 reactions: those SMILES carry
-placeholder atoms, so their fingerprints and scaffolds would not be chemically
-meaningful.
+The `*` filter is the costliest *cleaning* step, removing 1,522 reactions whose
+SMILES carry placeholder atoms, so their fingerprints and scaffolds would not be
+chemically meaningful. (Restricting to EC 1/2/3 removes more — 1,572 — but that
+is a scope decision rather than data cleaning.)
 
-**One row per reaction**, not per (protein, reaction) pair. The raw join gives
-182,750 pairs over only 4,950 reactions, so pair-level sampling would place the
+**One row per reaction**, not per (protein, reaction) pair. Joining proteins to
+the EC 1/2/3 reactions gives 182,750 pairs over only 4,950 distinct reactions, so pair-level sampling would place the
 same reaction SMILES in both train and test. Each reaction keeps one
 representative protein, chosen with a fixed seed from a pool of up to 5
 candidates, preferring those with a complete, standard-residue sequence.
@@ -157,23 +159,29 @@ only the amino-acid sequence and the reaction SMILES.
   side, and the difference. Counts rather than bits, so `product − substrate`
   preserves how many copies of a substructure changed.
 - **C, both** — A and B concatenated, built at train time rather than stored.
-- **B′, reaction without cofactors** — B with ubiquitous small molecules, redox
-  cofactors and group carriers removed (water, O₂, CO₂, phosphate, NAD(P)⁺/H,
-  FAD, FMN, Fe-S clusters, ATP/ADP/AMP, CoA, acetyl-CoA, SAM/SAH, UDP/UTP).
-  Matched by molecular formula including charge, with every match logged to
-  `data/processed/cofactors_matched.tsv` for auditing.
+- **B′, reaction without cofactors** — B with 33 listed species removed across
+  three tiers: ubiquitous small molecules (H⁺, water, O₂, CO₂, phosphate,
+  diphosphate, ammonium, H₂O₂), redox cofactors (NAD(P)⁺/H, FAD, FMN, [2Fe-2S]
+  and [4Fe-4S] clusters, Fe²⁺/Fe³⁺) and group carriers (ATP/ADP/AMP, CoA,
+  acetyl-CoA, SAM/SAH, UDP/UTP). H⁺ and water are by far the most frequent,
+  stripped from 3,080 and 1,744 reactions. Matched by molecular formula
+  including charge, with the full list and per-species counts in
+  `data/processed/cofactors_matched.tsv`.
 
 ## Split schemes
 
-All five produce a ~20% test set, repeated over 5 seeds.
+All five request a 20% test set, repeated over 5 seeds. Only the random split
+delivers exactly that: group splits move whole groups, so the realised test
+fraction ranges from 13.2% to 24.4% (mean 15.8% for the scaffold split, 20.4%
+for reaction T=0.4). Per-split sizes are in `results/split_summary.tsv`.
 
 1. **random** — stratified, the optimistic baseline.
 2. **protein clustered** — MMseqs2 `easy-cluster` at 30% identity, 80% coverage;
    whole clusters move together (3,059 proteins → 1,784 clusters).
 3. **scaffold clustered** — Bemis–Murcko scaffold of the primary substrate
    (largest component by heavy-atom count after cofactor stripping). Acyclic
-   substrates, 29% of rows, are grouped by their own canonical SMILES rather
-   than pooled into one bin that would hold a third of the data.
+   substrates, 29.3% of rows, are grouped by their own canonical SMILES rather
+   than pooled into one bin holding 1,009 rows.
 4. **reaction T=0.4 / T=0.6** — Butina clustering of the difference fingerprint
    by Tanimoto similarity. This is the chemistry analogue of scheme 2: scheme 2
    groups by sequence similarity and arm A reads sequence; this groups by
